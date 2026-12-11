@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { prisma } from "@/lib/prisma";
+import { recordLeadEvent } from "@/lib/lead-event";
 import { renderRows, sendMail } from "@/lib/email";
 import { escapeHtml } from "@/lib/utils";
 import {
@@ -49,8 +50,9 @@ export async function POST(req: Request) {
           notes: parsed.notes,
         },
       });
-    } catch {
-      // ignore DB
+      await recordLeadEvent(req, "sample", { channel: body?.channel, page: body?.page });
+    } catch (err) {
+      console.error("[sample-request] veritabanına yazılamadı", err);
     }
 
     const mail = await sendMail({

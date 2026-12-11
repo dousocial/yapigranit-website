@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { recordLeadEvent } from "@/lib/lead-event";
 import { renderRows, sendMail } from "@/lib/email";
 import { escapeHtml } from "@/lib/utils";
 
@@ -57,8 +58,10 @@ export async function POST(req: Request) {
           fileNames,
         },
       });
-    } catch {
-      // ignore DB
+      await recordLeadEvent(req, "quote", { channel: raw.channel, page: raw.page });
+    } catch (err) {
+      // Talep e-postayla yine iletilir; ama panelde görünmeyecek, loglara düşsün
+      console.error("[quote] veritabanına yazılamadı", err);
     }
 
     const mail = await sendMail({

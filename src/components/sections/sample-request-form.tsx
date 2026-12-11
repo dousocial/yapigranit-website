@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { Input, Textarea } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { trackLead } from "@/lib/tracking";
+import { attributionFields } from "@/lib/attribution";
 import {
   DENIZLI_DISTRICTS,
   SAMPLE_SHIPPING_PROVINCE,
@@ -151,6 +152,7 @@ export function SampleRequestForm() {
           ...values,
           city: SAMPLE_SHIPPING_PROVINCE,
           materials: values.materials.join(","),
+          ...attributionFields(),
         }),
       });
       if (!res.ok) throw new Error();

@@ -3,7 +3,9 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  // Canlı ortam: Postgres (Neon / Supabase vb.). SQLite dosyası sunucusuz
+  // ortamda (Vercel / Cloudflare) kalıcı değil; teklifler kayboluyordu.
+  provider = "postgresql"
 }
 
 model User {
@@ -103,4 +105,19 @@ model BlogPost {
   publishedAt   DateTime @default(now())
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
+}
+
+/// Sitenin kendi anonim sayacı (çerezsiz, kişisel veri yok). Panel > Performans
+/// sayfasını besler: ziyaret, telefon / WhatsApp tıklaması ve form talepleri.
+model SiteEvent {
+  id        String   @id @default(cuid())
+  /// visit | phone_click | whatsapp_click | quote | sample | contact_form
+  type      String
+  /// Ziyaretçinin geldiği kanal (Google organik, Google Ads, Instagram...)
+  channel   String?
+  path      String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([type, createdAt])
 }

@@ -7,6 +7,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 
 import { OrganizationJsonLd, LocalBusinessJsonLd } from "@/components/seo/structured-data";
 import { Analytics } from "@/components/seo/analytics";
+import { ChannelCapture } from "@/components/seo/channel-capture";
 import {
   routing,
   localeOgFormats,
@@ -146,6 +147,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
         <Analytics />
+        <ChannelCapture />
         <OrganizationJsonLd />
         <LocalBusinessJsonLd />
         <Toaster position="bottom-right" theme="light" richColors closeButton />
