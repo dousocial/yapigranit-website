@@ -1,23 +1,29 @@
 import { PrismaClient } from "@prisma/client";
-import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaD1 } from "@prisma/adapter-d1";
+import { getPlatformProxy } from "wrangler";
 import bcrypt from "bcryptjs";
 
 import { projects } from "../src/lib/data/projects";
 import { blogPosts } from "../src/lib/data/blog";
 
-const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL ?? "" });
-const prisma = new PrismaClient({ adapter });
+// Yerel geliştirme verisi: wrangler'ın yerel D1 kopyasına yazar (canlı veritabanına dokunmaz).
+// Önce: npm run db:migrate:local
+const platform = await getPlatformProxy<CloudflareEnv>();
+const prisma = new PrismaClient({ adapter: new PrismaD1(platform.env.WEBSITE_DB) });
 
 async function main() {
   console.log("→ Seeding database...");
 
   // Admin user
-  const adminEmail = process.env.ADMIN_EMAIL ?? "admin@yapigranit.com.tr";
-  const adminPassword = process.env.ADMIN_PASSWORD ?? "changeme123";
-  const existing = await prisma.user.findUnique({
-    where: { email: adminEmail },
-  });
-  if (!existing) {
+  // Varsayılan şifre yok: tahmin edilebilir bir şifreyle admin hesabı açılmasın
+  const adminEmail = process.env.ADMIN_EMAIL;
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  const existing = adminEmail
+    ? await prisma.user.findUnique({ where: { email: adminEmail } })
+    : null;
+  if (!adminEmail || !adminPassword) {
+    console.log("  • ADMIN_EMAIL / ADMIN_PASSWORD verilmedi, admin oluşturulmadı");
+  } else if (!existing) {
     const hash = await bcrypt.hash(adminPassword, 10);
     await prisma.user.create({
       data: {
@@ -89,4 +95,5 @@ main()
   })
   .finally(async () => {
     await prisma.$disconnect();
+    await platform.dispose();
   });

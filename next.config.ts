@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import path from "path";
 import createNextIntlPlugin from "next-intl/plugin";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -8,6 +9,9 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const projectRoot = path.resolve(process.cwd());
 
 const nextConfig: NextConfig = {
+  // Prisma'nın Cloudflare Workers (workerd) derlemesinin seçilebilmesi için Next bu paketleri
+  // paketlemez; OpenNext Worker'ı oluştururken doğru (WASM) sürümü ekler.
+  serverExternalPackages: ["@prisma/client", ".prisma/client"],
   images: {
     // Vercel Hobby görsel optimizasyon kotası (aylık dönüşüm limiti) dolunca
     // önbellekte olmayan boyutlar 402 dönüyordu. /public/images zaten
@@ -56,3 +60,6 @@ const nextConfig: NextConfig = {
 };
 
 export default withNextIntl(nextConfig);
+
+// `next dev` sırasında Worker binding'leri (D1 vb.) yerel simülasyonla gelsin
+if (process.env.NODE_ENV === "development") void initOpenNextCloudflareForDev();

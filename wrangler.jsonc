@@ -1,0 +1,32 @@
+// Cloudflare Worker yapılandırması: yapigranit.com bu Worker'dan yayınlanır.
+// Deploy: `npm run deploy` (OpenNext ile build + wrangler deploy).
+// Gizli değerler (AUTH_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, RESEND_API_KEY...) burada DEĞİL,
+// Cloudflare panelinde Worker > Settings > Variables and secrets altında durur.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Worker adı mevcut canlı Worker'la aynı olmalı: alan adı route'ları ona bağlı.
+  "name": "yapigranit-website-preview",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "routes": [
+    { "pattern": "yapigranit.com/*", "zone_name": "yapigranit.com" },
+    { "pattern": "www.yapigranit.com/*", "zone_name": "yapigranit.com" }
+  ],
+  "workers_dev": false,
+  // Panelde tanımlı düz değişkenleri deploy sırasında silme
+  "keep_vars": true,
+  "d1_databases": [
+    {
+      "binding": "WEBSITE_DB",
+      "database_name": "yapigranit-website",
+      "database_id": "054d8117-c9ac-4738-bdd2-e7bb8a3e5105",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": true }
+}

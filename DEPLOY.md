@@ -1,3 +1,24 @@
+# Yayın: Cloudflare Workers (yapigranit.com)
+
+yapigranit.com ve www, Cloudflare Worker **yapigranit-website-preview** üzerinden yayınlanır
+(OpenNext ile). Veritabanı Cloudflare **D1** (`yapigranit-website`, binding `WEBSITE_DB`).
+
+```bash
+npm run deploy        # build + D1 migration + Worker deploy
+npm run preview       # yerelde gerçek Worker ortamında (workerd) test
+npm run db:migrate    # yalnızca bekleyen D1 migration'larını canlıya uygula
+```
+
+- Gizli değerler (AUTH_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, RESEND_API_KEY) Cloudflare panelinde:
+  Workers > yapigranit-website-preview > Settings > Variables and secrets.
+- Şema değişikliği: `prisma/schema.prisma` düzenle → `npx prisma migrate diff --from-schema <eski> --to-schema prisma/schema.prisma --script`
+  çıktısını `migrations/000N_ad.sql` olarak kaydet → `npm run deploy`.
+- Geri alma: `npx wrangler rollback` (bir önceki Worker sürümüne döner).
+
+> Aşağıdaki Vercel bölümü yalnızca yapigranit.de için geçerlidir (D1'e erişimi yoktur; formlar e-postayla iletilir).
+
+---
+
 # Production Deploy Notları
 
 ## 1. Vercel ile (önerilen — en basit)
