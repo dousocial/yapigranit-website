@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { Input, Textarea } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { trackLead } from "@/lib/tracking";
+import { appendAttribution } from "@/lib/attribution";
 import { Link } from "@/i18n/navigation";
 
 // project type values + EN/DE/TR labels via simple lookup
@@ -176,6 +177,7 @@ export function QuoteForm() {
         formData.append(k, String(v));
       });
       files.forEach((f) => formData.append("files", f));
+      appendAttribution(formData);
 
       const res = await fetch("/api/quote", {
         method: "POST",

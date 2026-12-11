@@ -1,8 +1,7 @@
 import Link from "next/link";
 import {
   LayoutDashboard,
-  FolderKanban,
-  Newspaper,
+  LineChart,
   MessageSquare,
   FileText,
   Mail,
@@ -13,10 +12,12 @@ import {
 import { auth, signOut } from "@/auth";
 import { Logo } from "@/components/brand/logo";
 
+// Panel salt okunur bir takip ekranı: gelen talepler + sitenin performansı.
+// Projeler / Blog düzenleyicileri menüden kaldırıldı (sayfalar kodda duruyor;
+// içerik src/lib/data altından yönetiliyor).
 const items = [
   { href: "/admin", label: "Gösterge", icon: LayoutDashboard },
-  { href: "/admin/projeler", label: "Projeler", icon: FolderKanban },
-  { href: "/admin/blog", label: "Blog", icon: Newspaper },
+  { href: "/admin/performans", label: "Performans", icon: LineChart },
   { href: "/admin/teklifler", label: "Teklifler", icon: FileText },
   { href: "/admin/numune", label: "Numune Talepleri", icon: Package },
   { href: "/admin/iletisim", label: "İletişim", icon: MessageSquare },

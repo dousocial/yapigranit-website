@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { prisma } from "@/lib/prisma";
+import { recordLeadEvent } from "@/lib/lead-event";
 import { renderRows, sendMail } from "@/lib/email";
 import { escapeHtml } from "@/lib/utils";
 
@@ -35,8 +36,10 @@ export async function POST(req: Request) {
         },
       });
       saved = true;
-    } catch {
+      await recordLeadEvent(req, "contact_form", { channel: body?.channel, page: body?.page });
+    } catch (err) {
       // DB henüz hazır değilse mail göndermeye devam et
+      console.error("[contact] veritabanına yazılamadı", err);
     }
 
     const mail = await sendMail({

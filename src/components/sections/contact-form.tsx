@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { Input, Textarea } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { trackLead } from "@/lib/tracking";
+import { attributionFields } from "@/lib/attribution";
 import { Link } from "@/i18n/navigation";
 
 const subjectKeys = [
@@ -69,7 +70,7 @@ export function ContactForm({ className }: { className?: string }) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, ...attributionFields() }),
       });
       if (!res.ok) throw new Error();
       trackLead({ formName: "contact" });
