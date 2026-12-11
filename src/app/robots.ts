@@ -13,7 +13,14 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
   const base = `https://${rawHost}`;
   const isDe = bareHost === DE_DOMAIN;
 
-  const disallow = ["/admin", "/api", ...(isDe ? ["/tr", "/en"] : ["/de"])];
+  // Dil önekleri "$" (tam eşleşme) ve "/" ile yazılıyor: robots.txt önek
+  // eşleştirir, düz "/de" yazınca "/denizli-mermer" de engelleniyordu.
+  const blockLocale = (l: string) => [`/${l}$`, `/${l}/`];
+  const disallow = [
+    "/admin",
+    "/api",
+    ...(isDe ? [...blockLocale("tr"), ...blockLocale("en")] : blockLocale("de")),
+  ];
 
   return {
     rules: [
