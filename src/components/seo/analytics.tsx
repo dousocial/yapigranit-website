@@ -2,7 +2,10 @@ import Script from "next/script";
 import { WebVitalsReporter } from "./web-vitals-reporter";
 
 export function Analytics() {
-  const ga = process.env.NEXT_PUBLIC_GA_ID;
+  // GA4 ölçüm kimliği zaten herkese açık (tarayıcıya gider), gizli değil.
+  // Vercel'de NEXT_PUBLIC_GA_ID tanımlı olmadığı için canlıda hiç ölçüm
+  // yapılmıyordu; env boşsa yapigranit.com GA4 mülküne düşer.
+  const ga = process.env.NEXT_PUBLIC_GA_ID || "G-YLELWKJFD0";
   const gtm = process.env.NEXT_PUBLIC_GTM_ID;
   const meta = process.env.NEXT_PUBLIC_META_PIXEL_ID;
   const clarity = process.env.NEXT_PUBLIC_CLARITY_ID;

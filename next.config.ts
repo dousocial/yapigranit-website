@@ -28,6 +28,21 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // www → çıplak domain (kalıcı). Aynı içerik iki adreste açılınca Google
+      // sıralamayı ikiye bölüyor; Search Console'da www ayrı URL olarak
+      // gösterim alıyordu. Middleware'den önce çalışır, path korunur.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.yapigranit.com" }],
+        destination: "https://yapigranit.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.yapigranit.de" }],
+        destination: "https://yapigranit.de/:path*",
+        permanent: true,
+      },
       // Broşür / QR'da kısa yazım da çalışsın
       {
         source: "/ogrenci-program",
