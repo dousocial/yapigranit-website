@@ -119,7 +119,7 @@ export function GalleryCarousel({ images, alt }: GalleryCarouselProps) {
                   src={src}
                   alt={`${alt} - ${i + 1}`}
                   fill
-                  priority={i === 0}
+                  preload={i === 0}
                   sizes="(max-width: 768px) 82vw, 36vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />
@@ -214,7 +214,7 @@ export function GalleryCarousel({ images, alt }: GalleryCarouselProps) {
                 src={images[lightbox]}
                 alt={`${alt} - ${lightbox + 1}`}
                 fill
-                priority
+                preload
                 sizes="90vw"
                 className="object-contain"
               />

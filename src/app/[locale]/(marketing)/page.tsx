@@ -26,11 +26,16 @@ export async function generateMetadata({
   const tSite = await getTranslations({ locale, namespace: "Site" });
 
   return {
-    title: `${t("titlePart1")} ${t("titlePart2")} ${t("titlePart3")} ${t("titlePart4")}`.replace(
-      /\.\s*$/,
-      "",
-    ),
-    description: tSite("description"),
+    // Arama sonucu başlığı ve açıklaması: "Denizli mermer" aramalarında
+    // görünmek için hedef ifadeyi içeren ayrı metin (TR/EN). Almanca sitede
+    // anahtar yoksa eski davranış: slogan başlık, site açıklaması.
+    title: t.has("metaTitle")
+      ? t("metaTitle")
+      : `${t("titlePart1")} ${t("titlePart2")} ${t("titlePart3")} ${t("titlePart4")}`.replace(
+          /\.\s*$/,
+          "",
+        ),
+    description: t.has("metaDescription") ? t("metaDescription") : tSite("description"),
     keywords: [
       "yapı granit",
       "yapıgranit",

@@ -15,38 +15,55 @@ import {
   BreadcrumbJsonLd,
   FaqJsonLd,
 } from "@/components/seo/structured-data";
-import { blogPosts, localizedPost } from "@/lib/data/blog";
-import { localizedBlogContent, type ContentBlock } from "@/lib/data/blog-content";
+import { blogPosts, localizedPost, postsForLocale } from "@/lib/data/blog";
+import {
+  blogGuideExtras,
+  localizedBlogContent,
+  type ContentBlock,
+} from "@/lib/data/blog-content";
+import { RichText, plainText } from "@/components/blog/rich-text";
 import { siteConfig } from "@/lib/site";
 import { routing, type Locale } from "@/i18n/routing";
-import { buildAlternates } from "@/lib/i18n-urls";
+import { buildAlternates, canonicalFor } from "@/lib/i18n-urls";
 import { formatDate } from "@/lib/utils";
 
 interface Props {
   params: Promise<{ slug: string; locale: string }>;
 }
 
+// Listede olmayan dil/yazı birleşimi (ör. yalnızca Türkçe bir yazının
+// /en adresi) gerçek 404 döner; çalışma anında boş sayfa üretilmez.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
-    blogPosts.map((p) => ({ locale, slug: p.slug })),
+    postsForLocale(locale).map((p) => ({ locale, slug: p.slug })),
   );
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, locale } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
+  const post = postsForLocale(locale as Locale).find((p) => p.slug === slug);
   if (!post) return {};
   const l = localizedPost(post, locale as Locale);
+  // seoTitle/seoDescription yalnızca Türkçe künyede; çevirilerde başlık kullanılır
+  const title = locale === "tr" ? (post.seoTitle ?? l.title) : l.title;
+  const description = locale === "tr" ? (post.seoDescription ?? l.excerpt) : l.excerpt;
+  const path = `/blog/${post.slug}`;
   return {
-    title: l.title,
-    description: l.excerpt,
-    alternates: buildAlternates(locale as Locale, `/blog/${post.slug}`),
+    title,
+    description,
+    // Yalnızca Türkçe yazılarda olmayan dillere hreflang vermiyoruz
+    alternates: post.trOnly
+      ? { canonical: canonicalFor("tr", path) }
+      : buildAlternates(locale as Locale, path),
     openGraph: {
-      title: l.title,
-      description: l.excerpt,
+      title,
+      description,
       images: [post.cover],
       type: "article",
       publishedTime: post.date,
+      ...(post.updated && { modifiedTime: post.updated }),
     },
   };
 }
@@ -54,7 +71,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogDetailPage({ params }: Props) {
   const { slug, locale } = await params;
   setRequestLocale(locale);
-  const post = blogPosts.find((p) => p.slug === slug);
+  const post = postsForLocale(locale as Locale).find((p) => p.slug === slug);
   if (!post) notFound();
   return <BlogContent slug={slug} />;
 }
@@ -72,60 +89,17 @@ function BlogContent({ slug }: { slug: string }) {
   const dateLocale =
     locale === "en" ? "en-US" : locale === "de" ? "de-DE" : "tr-TR";
 
-  const related = blogPosts
-    .filter((p) => p.category === post.category && p.slug !== post.slug)
-    .slice(0, 3);
+  const others = postsForLocale(locale).filter((p) => p.slug !== post.slug);
+  const related = [
+    ...others.filter((p) => p.category === post.category),
+    ...others.filter((p) => p.category !== post.category),
+  ].slice(0, 3);
+  const extras = blogGuideExtras(post.slug, locale);
 
   const blogUrl =
     locale === "tr"
       ? `${siteConfig.url}/blog/${post.slug}`
       : `${siteConfig.url}/${locale}/blog/${post.slug}`;
-
-  // Yazıdan otomatik üretilen genel SSS (her yazıda görünür, JSON-LD ile)
-  const faqQuestions = [
-    {
-      question:
-        locale === "en"
-          ? "What is the difference between marble and porcelain?"
-          : locale === "de"
-          ? "Was ist der Unterschied zwischen Marmor und Porzellan?"
-          : "Mermer ve porselen arasındaki temel fark nedir?",
-      answer:
-        locale === "en"
-          ? "Marble is a natural stone formed by metamorphism — each slab is unique and porous. Porcelain (sintered stone) is fired at 1200°C, non-porous, scratch-resistant up to Mohs 7-8, and stain-proof. Marble offers irreplaceable aesthetic; porcelain offers maintenance-free durability."
-          : locale === "de"
-          ? "Marmor ist ein natürlicher Stein, der durch Metamorphose entsteht — jede Platte ist einzigartig und porös. Porzellan (gesinterter Stein) wird bei 1200°C gebrannt, ist porenfrei, kratzfest bis Mohs 7-8 und fleckenresistent."
-          : "Mermer doğal bir taştır — her plaka eşsiz ve gözeneklidir. Porselen (sinterlenmiş taş) 1200°C'de pişirilir, gözeneksizdir, Mohs 7-8 sertlikle çizilmez ve leke tutmaz. Mermer eşsiz estetik sunar; porselen bakımsız dayanıklılık sağlar.",
-    },
-    {
-      question:
-        locale === "en"
-          ? "How long does a porcelain countertop last?"
-          : locale === "de"
-          ? "Wie lange hält eine Porzellan-Arbeitsplatte?"
-          : "Porselen tezgah ne kadar dayanır?",
-      answer:
-        locale === "en"
-          ? "With proper use, porcelain countertops last 20+ years without losing their original look — no sealing required, scratch and stain-resistant."
-          : locale === "de"
-          ? "Bei sachgemäßer Nutzung halten Porzellan-Arbeitsplatten 20+ Jahre ohne Verlust des Originalaussehens — keine Versiegelung erforderlich."
-          : "Doğru kullanımla porselen tezgahlar 20+ yıl orijinal görünümünü koruyarak dayanır — sealer gerektirmez, çizilmez ve leke tutmaz.",
-    },
-    {
-      question:
-        locale === "en"
-          ? "Can you ship and install in Germany?"
-          : locale === "de"
-          ? "Liefern und montieren Sie auch in Deutschland?"
-          : "Almanya'ya teslimat ve montaj yapıyor musunuz?",
-      answer:
-        locale === "en"
-          ? "Yes — Yapı Granit serves 12 countries including Germany via our Troisdorf office. We handle delivery, installation, and after-sales support."
-          : locale === "de"
-          ? "Ja — Yapi Granit & Natursteine GmbH (Troisdorf) bietet Lieferung, Montage und After-Sales-Support in Deutschland und 11 weiteren Ländern."
-          : "Evet — Yapı Granit, Almanya dahil 12 ülkeye hizmet vermektedir. Teslimat, montaj ve satış sonrası destek dahil tam paket sunuyoruz.",
-    },
-  ];
 
   return (
     <>
@@ -134,6 +108,7 @@ function BlogContent({ slug }: { slug: string }) {
         description={l.excerpt}
         image={post.cover}
         datePublished={post.date}
+        dateModified={post.updated}
         url={blogUrl}
         category={l.categoryLabel}
       />
@@ -144,7 +119,16 @@ function BlogContent({ slug }: { slug: string }) {
           { label: l.title, href: locale === "tr" ? `/blog/${post.slug}` : `/${locale}/blog/${post.slug}` },
         ]}
       />
-      <FaqJsonLd questions={faqQuestions} />
+      {/* SSS şeması yalnızca sayfada görünen SSS'den: görünmeyen ya da her
+          yazıda aynı olan SSS işaretlemesi Google yönergelerine aykırı. */}
+      {extras && extras.faq.length > 0 && (
+        <FaqJsonLd
+          questions={extras.faq.map((f) => ({
+            question: f.question,
+            answer: plainText(f.answer),
+          }))}
+        />
+      )}
 
       {/* Hero */}
       <section className="bg-surface-darker text-on-dark relative overflow-hidden pt-12 lg:pt-16 pb-20">
@@ -176,6 +160,9 @@ function BlogContent({ slug }: { slug: string }) {
                   <Calendar className="size-4" />
                   {formatDate(post.date, dateLocale)}
                 </span>
+                {post.updated && post.updated !== post.date && locale === "tr" && (
+                  <span>Güncellendi: {formatDate(post.updated, dateLocale)}</span>
+                )}
                 <span className="flex items-center gap-2">
                   <Clock className="size-4" />
                   {tCommon("minRead", { minutes: post.readMinutes })}
@@ -187,7 +174,8 @@ function BlogContent({ slug }: { slug: string }) {
                 src={post.cover}
                 alt={l.title}
                 fill
-                priority
+                preload
+                fetchPriority="high"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
@@ -206,6 +194,38 @@ function BlogContent({ slug }: { slug: string }) {
                 locale={locale}
                 fallbackExcerpt={l.excerpt}
               />
+              {extras && extras.faq.length > 0 && (
+                <section className="mt-14" aria-labelledby="sss">
+                  <h2 id="sss" className="font-display text-[1.7rem] lg:text-[2rem] text-ink mb-3">
+                    Sık sorulan sorular
+                  </h2>
+                  <div className="w-10 h-px bg-gold mb-6" />
+                  <div className="divide-y divide-line border-y border-line">
+                    {extras.faq.map((f) => (
+                      <div key={f.question} className="py-5">
+                        <h3 className="font-display text-[1.15rem] text-ink">{f.question}</h3>
+                        <p className="mt-2 text-[0.96rem] text-ink-muted leading-relaxed">
+                          <RichText text={f.answer} />
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+              {extras && extras.references.length > 0 && (
+                <section className="mt-10 text-[0.85rem] text-ink-soft">
+                  <h2 className="uppercase tracking-[0.16em] text-[0.74rem] mb-2">Kaynaklar</h2>
+                  <ul className="space-y-1">
+                    {extras.references.map((r) => (
+                      <li key={r.url}>
+                        <a href={r.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
+                          {r.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
             </article>
 
             <div className="mt-12 flex items-center gap-3 border-y border-line py-5">
@@ -309,7 +329,7 @@ function BlogContentRenderer({
                 key={i}
                 className="text-[1.15rem] lg:text-[1.2rem] text-ink leading-relaxed font-display"
               >
-                {block.text}
+                <RichText text={block.text} />
               </p>
             );
           case "h2":
@@ -336,7 +356,7 @@ function BlogContentRenderer({
                 key={i}
                 className="text-[0.98rem] text-ink-muted leading-relaxed"
               >
-                {block.text}
+                <RichText text={block.text} />
               </p>
             );
           case "quote":
@@ -345,7 +365,7 @@ function BlogContentRenderer({
                 key={i}
                 className="border-l-2 border-gold pl-5 my-6 italic text-[1.05rem] text-ink"
               >
-                {block.text}
+                <RichText text={block.text} />
               </blockquote>
             );
           case "ul":
@@ -360,7 +380,7 @@ function BlogContentRenderer({
                           {item.strong}:
                         </strong>
                       )}{" "}
-                      {item.text}
+                      <RichText text={item.text} />
                     </span>
                   </li>
                 ))}
@@ -383,7 +403,7 @@ function BlogContentRenderer({
                           {item.strong}:
                         </strong>
                       )}{" "}
-                      {item.text}
+                      <RichText text={item.text} />
                     </span>
                   </li>
                 ))}
@@ -416,7 +436,7 @@ function BlogContentRenderer({
                             key={l}
                             className={`px-4 py-3 align-top ${l === 0 ? "font-medium text-ink" : "text-ink-muted"}`}
                           >
-                            {cell}
+                            <RichText text={cell} />
                           </td>
                         ))}
                       </tr>
@@ -440,7 +460,7 @@ function BlogContentRenderer({
                   {block.title}
                 </h4>
                 <p className="text-[0.92rem] text-ink-muted leading-relaxed">
-                  {block.body}
+                  <RichText text={block.body} />
                 </p>
               </aside>
             );

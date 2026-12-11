@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
-import { blogPosts, localizedPost } from "@/lib/data/blog";
+import { postsForLocale, localizedPost } from "@/lib/data/blog";
 import { projects, localizedProject } from "@/lib/data/projects";
 import { products, localizedProduct, localizedProductTagline } from "@/lib/data/products";
 import { services, localizedService } from "@/lib/data/services";
@@ -228,7 +228,7 @@ export function SiteSearch({ variant = "icon", className }: SiteSearchProps) {
 
                   {/* Blog */}
                   <Command.Group heading={t("groupBlog")}>
-                    {blogPosts.map((b) => {
+                    {postsForLocale(locale).map((b) => {
                       const lb = localizedPost(b, locale);
                       const minLabel = tCommon("minRead", { minutes: b.readMinutes });
                       return (

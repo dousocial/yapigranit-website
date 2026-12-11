@@ -37,7 +37,8 @@ export function HeroHome() {
           src="/images/sections/hero-home.webp"
           alt=""
           fill
-          priority
+          preload
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover"
         />
@@ -61,10 +62,13 @@ export function HeroHome() {
       <Container size="wide" className="relative z-10">
         <div className="flex flex-col justify-center pt-12 pb-16 lg:pt-24 lg:pb-28 min-h-[760px] lg:min-h-[820px]">
           <div className="max-w-[640px]">
-            <p className="eyebrow text-gold mb-4 hero-fade-1 drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]">
-              {t("eyebrow")}
-            </p>
-            <h1 className="display-xl text-on-dark text-balance hero-title hero-fade-2">
+            {/* Üstteki küçük etiket H1'in parçası: Google ana konuyu H1'den
+                okuyor ("Denizli mermer, granit ve porselen tezgah"). Görünüm aynı. */}
+            <h1>
+              <span className="block eyebrow text-gold mb-4 hero-fade-1 drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]">
+                {t("eyebrow")}
+              </span>
+              <span className="block display-xl text-on-dark text-balance hero-title hero-fade-2">
               {t("titlePart1")}{" "}
               <br />
               <span className="italic font-light text-gold whitespace-nowrap">
@@ -73,6 +77,7 @@ export function HeroHome() {
               {t("titlePart3")}{" "}
               <br />
               {t("titlePart4")}
+              </span>
             </h1>
 
             <p className="mt-8 max-w-[480px] text-[1.02rem] text-on-dark-muted leading-relaxed hero-desc hero-fade-3">

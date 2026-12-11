@@ -31,17 +31,17 @@ export async function generateMetadata({
   const { locale } = await params;
   const meta = {
     tr: {
-      title: "Cami Cephe Kaplama Fiyat — Mekanik Cephe Sistemleri | Yapı Granit",
+      title: "Cami Cephe Kaplama Fiyat — Mekanik Cephe Sistemleri",
       description:
         "Cami ve külliyeler için 304/316 paslanmaz çelik ankrajlı mekanik cephe kaplama sistemleri. CNC işlemli taş paneller, doğal taş cephe uygulamaları. Fiyat teklifi ve teknik detaylar.",
     },
     en: {
-      title: "Mosque Façade Cladding Pricing — Mechanical Systems | Yapı Granit",
+      title: "Mosque Façade Cladding Pricing — Mechanical Systems",
       description:
         "Mechanical façade cladding with 304/316 stainless steel anchors for mosques and religious complexes. CNC-processed stone panels, natural stone façade applications.",
     },
     de: {
-      title: "Moschee-Fassadenverkleidung Preise — Mechanische Systeme | Yapı Granit",
+      title: "Moschee-Fassadenverkleidung Preise — Mechanische Systeme",
       description:
         "Mechanische Fassadenverkleidung mit 304/316 Edelstahlankern für Moscheen. CNC-bearbeitete Steinpaneele, Natursteinfassaden.",
     },

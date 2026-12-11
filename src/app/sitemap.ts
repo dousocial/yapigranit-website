@@ -87,15 +87,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const { url, languages } = localized(`/blog/${p.slug}`);
     return {
       url,
-      lastModified: new Date(p.date),
+      // Gerçek güncelleme tarihi: Google lastmod'a ancak doğruysa güvenir
+      lastModified: new Date(p.updated ?? p.date),
       changeFrequency: "monthly" as const,
       priority: 0.6,
-      alternates: { languages },
+      // Yalnızca Türkçe yazılarda başka dil sürümü yok
+      ...(p.trOnly ? {} : { alternates: { languages } }),
     };
   });
 
   // Yalnızca TR yayında olan sayfalar — hreflang alternatifi yok
-  const trOnlyPages = ["/ogrenci-programi"].map((p) => ({
+  const trOnlyPages = ["/ogrenci-programi", "/denizli-mermer"].map((p) => ({
     url: canonicalFor("tr", p),
     lastModified: now,
     changeFrequency: "monthly" as const,

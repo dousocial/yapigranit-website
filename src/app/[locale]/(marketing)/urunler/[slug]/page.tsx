@@ -223,7 +223,7 @@ function ProductContent({ slug }: { slug: string }) {
                   src={product.image}
                   alt={l.name}
                   fill
-                  priority
+                  preload
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
                 />

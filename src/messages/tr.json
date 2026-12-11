@@ -69,7 +69,7 @@
     }
   },
   "Hero": {
-    "eyebrow": "Premium Doğal Taş",
+    "eyebrow": "Denizli mermer, granit ve porselen tezgah",
     "titlePart1": "Doğanın",
     "titlePart2": "sanata",
     "titlePart3": "dönüştüğü",
@@ -83,7 +83,9 @@
     "trustSatisfaction": "%100 Müşteri Memnuniyeti",
     "scrollDown": "Aşağı in",
     "primaryCta": "Projemi Fiyatlandır",
-    "secondaryCta": "Ücretsiz Numune İste"
+    "secondaryCta": "Ücretsiz Numune İste",
+    "metaTitle": "Denizli Mermer, Granit ve Porselen Tezgah",
+    "metaDescription": "Denizli'de 1994'ten beri mermer, granit, porselen ve kuvars: mutfak tezgahı, mekanik cephe, 5 eksen CNC ve waterjet kesim. Ücretsiz numune ve teklif."
   },
   "ProductsGrid": {
     "eyebrow": "Ürün Gruplarımız",

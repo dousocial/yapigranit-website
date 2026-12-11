@@ -273,7 +273,7 @@ export default async function StudentProgramPage({ params }: Props) {
                     src="/images/services/hizmet-tasarim.webp"
                     alt="Çizim masasında mermer numuneleri ve mimari paftalar"
                     fill
-                    priority
+                    preload
                     sizes="(min-width: 1024px) 45vw, 100vw"
                     className="object-cover"
                   />

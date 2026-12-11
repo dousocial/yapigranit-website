@@ -202,7 +202,6 @@ export function DigitalScan({
               fill
               sizes="100vw"
               className="object-cover"
-              priority
             />
 
             {/* ÜST KATMAN: foto-realistik — clip-path circle ile sadece lens içinde */}
@@ -219,7 +218,6 @@ export function DigitalScan({
                 fill
                 sizes="100vw"
                 className="object-cover contrast-125 saturate-[0.2] brightness-110 mix-blend-screen"
-                priority
               />
               {/* Altın nokta grid'i */}
               <div
