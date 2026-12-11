@@ -15,7 +15,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (locale !== "de") return {};
   return {
-    title: "Impressum | YAPIGRANİT",
+    title: "Impressum",
     description:
       "Impressum & rechtliche Hinweise — Yapi Granit & Natursteine GmbH, Troisdorf.",
     alternates: {

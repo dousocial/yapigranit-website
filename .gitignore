@@ -52,3 +52,6 @@ next-env.d.ts
 .open-next
 .wrangler
 .dev.vars*
+
+# build sırasında üretilen görsel boyutları (scripts/optimize-images.mjs)
+/public/_img

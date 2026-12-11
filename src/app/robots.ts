@@ -13,12 +13,30 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
   const base = `https://${rawHost}`;
   const isDe = bareHost === DE_DOMAIN;
 
+  const disallow = ["/admin", "/api", ...(isDe ? ["/tr", "/en"] : ["/de"])];
+
   return {
     rules: [
+      { userAgent: "*", allow: "/", disallow },
+      // Yapay zekâ arama botlarına açıkça izin: ChatGPT, Claude, Perplexity,
+      // Gemini ve Apple Intelligence "Denizli mermer firması" gibi sorulara
+      // cevap verirken siteyi okuyup kaynak gösterebilsin (GEO).
       {
-        userAgent: "*",
+        userAgent: [
+          "GPTBot",
+          "OAI-SearchBot",
+          "ChatGPT-User",
+          "ClaudeBot",
+          "Claude-SearchBot",
+          "Claude-User",
+          "PerplexityBot",
+          "Perplexity-User",
+          "Google-Extended",
+          "Applebot-Extended",
+          "Bingbot",
+        ],
         allow: "/",
-        disallow: ["/admin", "/api", ...(isDe ? ["/tr", "/en"] : ["/de"])],
+        disallow,
       },
     ],
     sitemap: `${base}/sitemap.xml`,

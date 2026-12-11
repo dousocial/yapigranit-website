@@ -31,9 +31,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = services.find((s) => s.slug === slug);
   if (!service) return {};
   const l = localizedService(service, locale as Locale);
+  const tr = locale === "tr";
   return {
-    title: l.title,
-    description: l.description,
+    title: (tr && service.seoTitle) || l.title,
+    description: (tr && service.seoDescription) || l.description,
     alternates: buildAlternates(locale as Locale, `/hizmetler/${service.slug}`),
   };
 }
@@ -127,7 +128,7 @@ function ServiceContent({ slug }: { slug: string }) {
                   src={service.image}
                   alt={l.title}
                   fill
-                  priority
+                  preload
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
                 />

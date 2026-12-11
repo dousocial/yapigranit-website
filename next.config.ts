@@ -13,10 +13,14 @@ const nextConfig: NextConfig = {
   // paketlemez; OpenNext Worker'ı oluştururken doğru (WASM) sürümü ekler.
   serverExternalPackages: ["@prisma/client", ".prisma/client"],
   images: {
-    // Vercel Hobby görsel optimizasyon kotası (aylık dönüşüm limiti) dolunca
-    // önbellekte olmayan boyutlar 402 dönüyordu. /public/images zaten
-    // sıkıştırılmış webp; dosyalar olduğu gibi CDN'den servis edilir.
-    unoptimized: true,
+    // Cloudflare Worker'da Next'in görsel optimizasyonu yok. Bunun yerine
+    // build'de her görselin 640/1080/1920 px kopyası üretiliyor
+    // (scripts/optimize-images.mjs) ve loader ekrana uyanı seçiyor.
+    // Önceden `unoptimized: true` ile telefona da tam boy dosya gidiyordu.
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes: [640, 1080, 1920],
+    imageSizes: [320],
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "plus.unsplash.com" },

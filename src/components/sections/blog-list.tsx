@@ -14,7 +14,7 @@ import {
 import { motion, AnimatePresence } from "motion/react";
 
 import { Container } from "@/components/ui/container";
-import { blogCategories, blogPosts, localizedPost } from "@/lib/data/blog";
+import { blogCategories, postsForLocale, localizedPost, type BlogPost } from "@/lib/data/blog";
 import type { Locale } from "@/i18n/routing";
 import { cn, formatDateShort } from "@/lib/utils";
 
@@ -42,7 +42,7 @@ export function BlogList() {
   ];
 
   const posts = React.useMemo(() => {
-    let filtered = blogPosts;
+    let filtered = postsForLocale(locale);
     if (category !== "all")
       filtered = filtered.filter((p) => p.category === category);
     if (search.trim().length >= 3) {
@@ -207,7 +207,7 @@ function BlogCard({
   dateLocale,
   minReadLabel,
 }: {
-  post: typeof blogPosts[number];
+  post: BlogPost;
   locale: Locale;
   dateLocale: string;
   minReadLabel: string;

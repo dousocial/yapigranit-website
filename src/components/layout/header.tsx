@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { createPortal } from "react-dom";
-import { useParams, useSearchParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
   Link,
@@ -80,7 +80,11 @@ export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const params = useParams();
-  const searchParams = useSearchParams();
+  // Not: useSearchParams kullanılmıyor. Statik sayfada bu kanca, en yakın
+  // Suspense sınırına (app/[locale]/loading.tsx) kadar her şeyi tarayıcıda
+  // çizmeye zorluyordu: sunucunun gönderdiği HTML'de içerik yerine yalnızca
+  // yükleniyor iskeleti vardı (Google boş sayfa görüyor, LCP ~7,6 sn).
+  // Sorgu dizesi yalnızca dil değiştirirken lazım; tıklama anında okunuyor.
   const t = useTranslations("Nav");
   const tMega = useTranslations("MegaMenu");
   const tFooter = useTranslations("Footer.links");
@@ -138,8 +142,7 @@ export function Header() {
       targetDomain === DE_DOMAIN ? next === "de" : next === "tr";
     const prefix = isDefaultOnTarget ? "" : `/${next}`;
     const path = pathname === "/" ? "" : pathname;
-    const qs = searchParams?.toString() ?? "";
-    window.location.href = `https://${targetDomain}${prefix}${path}${qs ? `?${qs}` : ""}`;
+    window.location.assign(`https://${targetDomain}${prefix}${path}${window.location.search}`);
   }
 
   return (

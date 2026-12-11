@@ -34,17 +34,17 @@ export async function generateMetadata({
   const { locale } = await params;
   const meta = {
     tr: {
-      title: "Çizilmez Porselen Mutfak Tezgahı — Yapı Granit",
+      title: "Porselen Mutfak Tezgahı Fiyatları ve Özellikleri",
       description:
         "Mohs 7-8 sertlikte, 1200°C'de sinterlenmiş porselen mutfak tezgahları. Çizilmez, leke tutmaz, asitten etkilenmez. Mutfak tezgahı fiyatları, ölçüler ve uygulama detayları.",
     },
     en: {
-      title: "Scratch-Proof Porcelain Kitchen Countertop — Yapı Granit",
+      title: "Scratch-Proof Porcelain Kitchen Countertop",
       description:
         "Mohs 7-8 hardness, sintered at 1200°C porcelain kitchen countertops. Scratch-proof, stain-resistant, acid-resistant. Pricing, dimensions, and application details.",
     },
     de: {
-      title: "Kratzfeste Porzellan-Küchenarbeitsplatte — Yapı Granit",
+      title: "Kratzfeste Porzellan-Küchenarbeitsplatte",
       description:
         "Porzellan-Küchenarbeitsplatten mit Mohs 7-8 Härte, bei 1200°C gesintert. Kratzfest, fleckenresistent, säurebeständig. Preise, Maße und Anwendungsdetails.",
     },

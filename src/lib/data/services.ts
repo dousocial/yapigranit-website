@@ -21,6 +21,10 @@ export interface ServiceTranslation {
 
 export interface Service extends ServiceTranslation {
   slug: string;
+  /** Türkçe arama sonucu başlığı (≤ 60 karakter, marka eki hariç). Yoksa title. */
+  seoTitle?: string;
+  /** Türkçe meta açıklama (≤ 160 karakter). Yoksa description. */
+  seoDescription?: string;
   number: string;
   category: "cephe" | "mutfak-banyo" | "mobilya" | "dekoratif" | "teknoloji";
   icon: LucideIcon;
@@ -74,6 +78,9 @@ export const serviceCategories = [
 export const services: Service[] = [
   {
     slug: "mekanik-cephe-sistemleri",
+    seoTitle: "Mekanik Cephe Sistemleri: Taş ve Porselen Cephe",
+    seoDescription:
+      "Denizli'den mekanik cephe kaplama: doğal taş, granit ve porselen panellerle havalandırmalı cephe. Röleve, CNC üretim ve montaj tek elden. Ücretsiz keşif.",
     number: "01",
     category: "cephe",
     categoryLabel: "Dış Cephe & Mimari Kaplama",
@@ -120,6 +127,9 @@ export const services: Service[] = [
   },
   {
     slug: "mutfak-tezgahi",
+    seoTitle: "Denizli Mutfak Tezgahı: Porselen, Kuvars, Granit",
+    seoDescription:
+      "Denizli'de mutfak tezgahı: porselen (Dekton, Neolith), kuvars (Çimstone, Belenco), mermer ve granit. Ölçü, üretim ve montaj; ücretsiz numune ve teklif.",
     number: "02",
     category: "mutfak-banyo",
     categoryLabel: "Mutfak & Banyo Çözümleri",
@@ -166,6 +176,9 @@ export const services: Service[] = [
   },
   {
     slug: "banyo-islak-hacim",
+    seoTitle: "Banyo Tezgahı ve Mermer Banyo Uygulamaları",
+    seoDescription:
+      "Mermer, porselen ve kuvars banyo tezgahı, lavabo, duvar ve zemin kaplama. Denizli'de ölçüye göre üretim ve montaj. Ücretsiz numune ve teklif.",
     number: "03",
     category: "mutfak-banyo",
     categoryLabel: "Mutfak & Banyo Çözümleri",
@@ -258,6 +271,9 @@ export const services: Service[] = [
   },
   {
     slug: "basamak-doseme",
+    seoTitle: "Mermer ve Granit Merdiven Basamağı",
+    seoDescription:
+      "Mermer, granit ve porselen merdiven basamağı ve zemin döşeme; kaymaz yüzey seçenekleri. Denizli'de ölçüye göre kesim ve uygulama.",
     number: "05",
     category: "dekoratif",
     categoryLabel: "Dekoratif Uygulamalar",

@@ -78,7 +78,7 @@ export function Lightbox({
               src={src}
               alt={`${alt} - ${i + 1}`}
               fill
-              priority={priorityFirst && i === 0}
+              preload={priorityFirst && i === 0}
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
             />
@@ -144,7 +144,7 @@ export function Lightbox({
                 src={images[openIndex]}
                 alt={`${alt} - ${openIndex + 1}`}
                 fill
-                priority
+                preload
                 sizes="90vw"
                 className="object-contain"
               />

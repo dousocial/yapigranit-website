@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/routing";
+import { guideMetas } from "@/lib/data/blog-guides/metas";
 
 export interface BlogPostTranslation {
   title: string;
@@ -23,6 +24,14 @@ export interface BlogPost extends BlogPostTranslation {
   readMinutes: number;
   cover: string;
   featured?: boolean;
+  /** Arama sonucu başlığı (≤ 60 karakter). Yoksa title kullanılır. */
+  seoTitle?: string;
+  /** Meta açıklama (≤ 160 karakter). Yoksa excerpt kullanılır. */
+  seoDescription?: string;
+  /** İçerik en son ne zaman elden geçti (YYYY-MM-DD). */
+  updated?: string;
+  /** Yalnızca Türkçe yayınlanan yazı: /en ve /de altında açılmaz. */
+  trOnly?: boolean;
   i18n?: Partial<Record<Exclude<Locale, "tr">, Partial<BlogPostTranslation>>>;
 }
 
@@ -75,7 +84,7 @@ export const blogCategories = [
   },
 ] as const;
 
-export const blogPosts: BlogPost[] = [
+const basePosts: BlogPost[] = [
   {
     slug: "neo-deco-mermer-gorunumlu-porselen-2026",
     title: "2026 Trend: Neo Deco & Mermer Görünümlü Porselen",
@@ -470,6 +479,26 @@ export const blogPosts: BlogPost[] = [
     },
   },
 ];
+
+/**
+ * Rehber dosyaları (blog-guides/) aynı slug'daki eski yazının Türkçe
+ * künyesini ezer, çevirileri (i18n) korur; yeni slug'lar listeye eklenir.
+ * Sıralama: en yeni tarih (güncelleme dahil) önce.
+ */
+export const blogPosts: BlogPost[] = (() => {
+  const bySlug = new Map(basePosts.map((p) => [p.slug, p]));
+  for (const meta of guideMetas) {
+    const base = bySlug.get(meta.slug);
+    bySlug.set(meta.slug, base ? { ...base, ...meta, i18n: base.i18n } : meta);
+  }
+  const key = (p: BlogPost) => p.updated ?? p.date;
+  return [...bySlug.values()].sort((a, b) => key(b).localeCompare(key(a)));
+})();
+
+/** Bu dilde yayında olan yazılar. */
+export function postsForLocale(locale: Locale): BlogPost[] {
+  return locale === "tr" ? blogPosts : blogPosts.filter((p) => !p.trOnly);
+}
 
 export function localizedPost(
   post: BlogPost,

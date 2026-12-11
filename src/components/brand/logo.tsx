@@ -55,7 +55,7 @@ export function Logo({
           alt=""
           fill
           sizes={`${size}px`}
-          priority
+          preload
           className="object-contain"
         />
       </span>

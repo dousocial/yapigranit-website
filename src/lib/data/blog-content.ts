@@ -4,6 +4,7 @@
  */
 
 import type { Locale } from "@/i18n/routing";
+import { blogGuides } from "@/lib/data/blog-guides";
 
 export type ContentBlock =
   | { type: "lead"; text: string }
@@ -1845,7 +1846,16 @@ function articleBlocks({
   ];
 }
 
+const guideContent = new Map(blogGuides.map((g) => [g.post.slug, g]));
+
+/** Rehber yazının SSS ve kaynakları (yalnızca Türkçe; çevirilerde yok). */
+export function blogGuideExtras(slug: string, locale: Locale) {
+  if (locale !== "tr") return undefined;
+  const g = guideContent.get(slug);
+  return g ? { faq: g.faq, references: g.references ?? [] } : undefined;
+}
+
 export function localizedBlogContent(slug: string, locale: Locale) {
-  if (locale === "tr") return blogContent[slug];
+  if (locale === "tr") return guideContent.get(slug)?.content ?? blogContent[slug];
   return localizedContent[slug]?.[locale] ?? blogContent[slug];
 }
