@@ -11,8 +11,10 @@ export function OrganizationJsonLd() {
     address: {
       "@type": "PostalAddress",
       streetAddress: `${siteConfig.contact.address.line1}, ${siteConfig.contact.address.line2}`,
-      addressLocality: "Tuzla",
-      addressRegion: "İstanbul",
+      // Adres siteConfig ile aynı olmalı: Google yerel aramada (Denizli)
+      // işletmeyi bu bölgeyle eşleştiriyor.
+      addressLocality: "Merkezefendi",
+      addressRegion: siteConfig.contact.address.city,
       addressCountry: "TR",
     },
     contactPoint: siteConfig.contact.phones.map((p) => ({
@@ -50,8 +52,10 @@ export function LocalBusinessJsonLd() {
     address: {
       "@type": "PostalAddress",
       streetAddress: `${siteConfig.contact.address.line1}, ${siteConfig.contact.address.line2}`,
-      addressLocality: "Tuzla",
-      addressRegion: "İstanbul",
+      // Adres siteConfig ile aynı olmalı: Google yerel aramada (Denizli)
+      // işletmeyi bu bölgeyle eşleştiriyor.
+      addressLocality: "Merkezefendi",
+      addressRegion: siteConfig.contact.address.city,
       addressCountry: "TR",
     },
     geo: {
