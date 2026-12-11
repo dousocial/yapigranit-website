@@ -1,22 +1,30 @@
+import { cache } from "react";
 import { PrismaClient } from "@prisma/client";
-import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaD1 } from "@prisma/adapter-d1";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
-const globalForPrisma = globalThis as unknown as {
-  prisma?: PrismaClient;
-};
+/**
+ * Veritabanı: Cloudflare D1 (WEBSITE_DB binding'i, wrangler.jsonc).
+ *
+ * Neden her istekte yeni client: D1'e bağlantı adresiyle değil, Worker'ın o isteğe verdiği
+ * `env` nesnesiyle erişilir; bu yüzden client modül yüklenirken değil, istek anında kurulur.
+ * React `cache` aynı sayfa render'ı içinde tek client kullanılmasını sağlar. D1'de TCP
+ * bağlantısı olmadığı için client oluşturmak ucuzdur.
+ *
+ * Worker dışında (ör. Vercel'deki .de) binding yoktur: sorgu hata verir, sayfalar ve formlar
+ * bunu yakalar (formlar e-postayla iletmeye devam eder).
+ */
+const getClient = cache(() => {
+  const { env } = getCloudflareContext();
+  return new PrismaClient({ adapter: new PrismaD1(env.WEBSITE_DB) });
+});
 
-// Postgres bağlantısı. DATABASE_URL yoksa (ör. yerelde .env doldurulmadıysa)
-// client yine oluşur; sorgular hata verir ve sayfalar bunu yakalayıp boş
-// liste gösterir. Formlar e-posta göndermeye devam eder.
-function createClient() {
-  const adapter = new PrismaPg({
-    connectionString: process.env.DATABASE_URL ?? "",
-  });
-  return new PrismaClient({ adapter });
-}
-
-export const prisma = globalForPrisma.prisma ?? createClient();
-
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
-}
+// Mevcut `prisma.quote.create(...)` kullanımları değişmesin diye ince bir vekil (proxy):
+// her erişimde o isteğin client'ına yönlendirir.
+export const prisma = new Proxy({} as PrismaClient, {
+  get(_target, prop) {
+    const client = getClient();
+    const value = Reflect.get(client, prop, client);
+    return typeof value === "function" ? value.bind(client) : value;
+  },
+});

@@ -1,11 +1,10 @@
-import { createSign } from "node:crypto";
-
 /**
  * Google Search Console'dan "hangi aramada kaçıncı sıradayız" verisi (HNC ve Erdem OSGB panelindekinin aynısı).
  * Kimlik: Google Cloud servis hesabı. JSON anahtarı GOOGLE_SERVICE_ACCOUNT_JSON ortam değişkeninde
  * (düz JSON ya da base64). Servis hesabının e-postası Search Console'da mülke "Kısıtlı" kullanıcı olarak eklenmiş olmalı:
  * yalnızca okuyabilir, siteyi değiştiremez.
- * Neden googleapis paketi değil: tek bir uç noktaya istek atıyoruz; imzalı JWT'yi Node'un kendi crypto modülü üretir.
+ * Neden googleapis paketi değil: tek bir uç noktaya istek atıyoruz; imzalı JWT'yi yerleşik WebCrypto üretir
+ * (Cloudflare Worker'da da Node'da da aynı şekilde çalışır).
  * Search Console verisi 2-3 gün geriden gelir; sonuç 6 saat bellekte tutulur (Google'ın kotasını yormaz).
  */
 const SITE_PROPERTY = process.env.SEARCH_CONSOLE_SITE ?? "sc-domain:yapigranit.com";
@@ -41,7 +40,18 @@ async function accessToken(sa: ServiceAccount) {
       exp: now + 3600,
     }),
   );
-  const signature = createSign("RSA-SHA256").update(`${header}.${claims}`).sign(sa.private_key);
+  // PEM biçimindeki özel anahtarı WebCrypto'ya yükle ve RS256 (RSASSA-PKCS1-v1_5 + SHA-256) ile imzala
+  const der = Buffer.from(sa.private_key.replace(/-----[^-]+-----|\s/g, ""), "base64");
+  const key = await crypto.subtle.importKey(
+    "pkcs8",
+    der,
+    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const signature = Buffer.from(
+    await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(`${header}.${claims}`)),
+  );
   const res = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },

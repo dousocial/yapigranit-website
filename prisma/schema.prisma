@@ -3,9 +3,10 @@ generator client {
 }
 
 datasource db {
-  // Canlı ortam: Postgres (Neon / Supabase vb.). SQLite dosyası sunucusuz
-  // ortamda (Vercel / Cloudflare) kalıcı değil; teklifler kayboluyordu.
-  provider = "postgresql"
+  // Canlı ortam: Cloudflare D1 (SQLite). Worker'a WEBSITE_DB binding'i ile
+  // bağlanır (src/lib/prisma.ts). Tablo değişiklikleri migrations/ klasöründen
+  // `npm run db:migrate` ile uygulanır.
+  provider = "sqlite"
 }
 
 model User {

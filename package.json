@@ -5,16 +5,19 @@
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
-    "vercel-build": "prisma generate && ([ -z \"$DATABASE_URL\" ] || prisma db push) && next build",
     "start": "next start",
     "lint": "eslint",
-    "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "db:migrate": "wrangler d1 migrations apply yapigranit-website --remote",
+    "db:migrate:local": "wrangler d1 migrations apply yapigranit-website --local",
+    "preview": "opennextjs-cloudflare build && wrangler d1 migrations apply yapigranit-website --local && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && npm run db:migrate && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
-    "@prisma/adapter-pg": "^7.8.0",
+    "@opennextjs/cloudflare": "^1.20.20",
+    "@prisma/adapter-d1": "^7.8.0",
     "@prisma/client": "^7.8.0",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-avatar": "^1.1.11",
@@ -37,11 +40,10 @@
     "embla-carousel-react": "^8.6.0",
     "lucide-react": "^0.544.0",
     "motion": "^12.38.0",
-    "next": "16.2.4",
+    "next": "^16.4.6",
     "next-auth": "^5.0.0-beta.31",
     "next-intl": "^4.11.0",
     "next-themes": "^0.4.6",
-    "pg": "^8.23.1",
     "prisma": "^7.8.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
@@ -54,16 +56,17 @@
     "zod": "^4.4.1"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261209.1",
     "@tailwindcss/postcss": "^4",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20",
-    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.4",
+    "eslint-config-next": "^16.4.6",
     "tailwindcss": "^4",
     "tsx": "^4.21.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.173.1"
   }
 }
