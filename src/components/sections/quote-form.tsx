@@ -1,7 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
+import { porcelainPackages, readPackage, type PorcelainPackage } from "@/lib/porcelain-packages";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -81,12 +83,25 @@ const materialLabels: Record<string, { tr: string; en: string; de: string }> = {
   },
 };
 
-import { useLocale } from "next-intl";
 import type { Locale } from "@/i18n/routing";
 
 export function QuoteForm() {
+  return (
+    <React.Suspense fallback={<QuoteFields />}>
+      <QuoteFromSearch />
+    </React.Suspense>
+  );
+}
+
+function QuoteFromSearch() {
+  const preset = readPackage(useSearchParams().get("paket"));
+  return <QuoteFields key={preset ?? "general"} preset={preset} />;
+}
+
+function QuoteFields({ preset }: { preset?: PorcelainPackage }) {
   const t = useTranslations("Forms");
   const locale = useLocale() as Locale;
+  const [tier, setTier] = React.useState<PorcelainPackage | undefined>(preset);
   const [files, setFiles] = React.useState<File[]>([]);
   const inputRef = React.useRef<HTMLInputElement>(null);
 
@@ -151,6 +166,7 @@ export function QuoteForm() {
     defaultValues: {
       customerType: "kurumsal",
       consent: false,
+      ...(preset && { applicationArea: "mutfak-tezgahi", material: "porselen" }),
     },
   });
 
@@ -176,6 +192,11 @@ export function QuoteForm() {
       Object.entries(values).forEach(([k, v]) => {
         formData.append(k, String(v));
       });
+      // Mevcut teklif kaydı ve bildirim e-postası aynı not alanını kullanır.
+      if (tier && values.applicationArea === "mutfak-tezgahi" && values.material === "porselen") {
+        const note = "Porselen paketi: " + porcelainPackages[tier].tr;
+        formData.set("message", [note, values.message].filter(Boolean).join("\n"));
+      }
       files.forEach((f) => formData.append("files", f));
       appendAttribution(formData);
 
@@ -187,6 +208,7 @@ export function QuoteForm() {
       trackLead({ formName: "quote", value: 100 });
       toast.success(t("successQuote"));
       reset();
+      setTier(preset);
       setFiles([]);
     } catch {
       toast.error(t("errorQuote"));
@@ -269,9 +291,10 @@ export function QuoteForm() {
             placeholder={`${t("labelApplicationArea")} *`}
             value={applicationArea}
             options={applicationAreas}
-            onChange={(v) =>
-              setValue("applicationArea", v, { shouldValidate: true })
-            }
+            onChange={(v) => {
+              if (v !== "mutfak-tezgahi") setTier(undefined);
+              setValue("applicationArea", v, { shouldValidate: true });
+            }}
           />
         </Field>
       </div>
@@ -282,13 +305,33 @@ export function QuoteForm() {
             placeholder={`${t("labelMaterial")} *`}
             value={material}
             options={materials}
-            onChange={(v) => setValue("material", v, { shouldValidate: true })}
+            onChange={(v) => {
+              if (v !== "porselen") setTier(undefined);
+              setValue("material", v, { shouldValidate: true });
+            }}
           />
         </Field>
         <Field>
           <Input placeholder={t("labelArea")} {...register("area")} />
         </Field>
       </div>
+
+      {applicationArea === "mutfak-tezgahi" && material === "porselen" && (
+        <label className="block text-sm text-ink-muted">
+          {t("porcelainPackage")}
+          <select
+            className="block w-full py-3 bg-transparent border-b border-line-strong text-ink focus:border-gold"
+            value={tier ?? ""}
+            onChange={(e) => setTier(readPackage(e.target.value))}
+          >
+            <option value="">{t("noPackage")}</option>
+            {Object.entries(porcelainPackages).map(([id, labels]) => (
+              <option key={id} value={id}>{labels[locale]}</option>
+            ))}
+          </select>
+          <span className="block mt-2 text-xs">{t("packageEstimateNote")}</span>
+        </label>
+      )}
 
       <Field>
         <Input

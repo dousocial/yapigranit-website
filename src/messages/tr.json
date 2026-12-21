@@ -228,6 +228,8 @@
       "detailProcessTitle": "Sürecimiz",
       "detailCtaPrimary": "Teklif Alın",
       "detailCtaSecondary": "Ücretsiz Numune İste",
+      "sampleRegion": "Numune gönderimi şu anda Denizli ile sınırlı.",
+      "sampleContact": "Diğer iller için bize ulaşın.",
       "detailOtherTitle": "Diğer Hizmetlerimiz",
       "detailOtherCta": "Tüm Hizmetler"
     },
@@ -344,6 +346,7 @@
       "infoEmailAction": "E-posta Gönder",
       "infoHoursTitle": "Çalışma Saatleri",
       "infoHoursWeekdays": "Hafta içi",
+      "infoHoursSaturday": "Cumartesi",
       "formEyebrow": "Bize Ulaşın",
       "formTitle": "Birlikte doğru çözümler üretmeye hazırız.",
       "mapInDirections": "Haritada Görüntüle",
@@ -392,6 +395,9 @@
     }
   },
   "Forms": {
+    "porcelainPackage": "Porselen paketi",
+    "noPackage": "Paket seçmeden devam et",
+    "packageEstimateNote": "Aşağıdaki hesaplayıcı genel bir tahmin sunar. Paket fiyatı teklifinizde ayrıca belirtilir.",
     "labelName": "Adınız Soyadınız",
     "labelEmail": "E-posta Adresiniz",
     "labelPhone": "Telefon Numaranız",

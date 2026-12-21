@@ -12,7 +12,7 @@ import type { ContentBlock } from "../src/lib/data/blog-content";
 
 const STATIC = [
   "/", "/kurumsal", "/urunler", "/hizmetler", "/makine-parkuru", "/projeler", "/blog",
-  "/iletisim", "/teklif", "/numune-talep", "/mutfak-tezgah-porselen", "/cami-cephe-kaplama",
+  "/iletisim", "/kariyer", "/teklif", "/numune-talep", "/mutfak-tezgah-porselen", "/cami-cephe-kaplama",
   "/denizli-mermer", "/kvkk", "/gizlilik", "/kullanim-sartlari", "/ogrenci-programi",
 ];
 const routes = new Set([

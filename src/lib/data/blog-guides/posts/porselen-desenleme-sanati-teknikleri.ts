@@ -26,7 +26,7 @@ export const guide: BlogGuide = {
     {
       type: "p",
       text:
-        "Porselen levha Mohs ölçeğinde yaklaşık 6–7 sertliktedir ve neredeyse hiç gözenek içermez; bu, tezgahı çizilmeye ve lekeye karşı çok dayanıklı yapar. Aynı camsı yapı kesimde dezavantaja döner. Malzeme esnemez, darbeyi sönümlemez ve üretimden kalan iç gerilimi taşır. Hızlı ya da kuru kesim, keskin iç köşe veya düzgün desteklenmeyen bir levha, gerilimin bir noktada toplanmasına ve çatlağa yol açabilir.",
+        "Porselen levhanın gözenekliliği düşüktür. Sertlik ve çizilme direnci seriye ve yüzey işlemine göre değişir. Aynı camsı yapı kesimde dezavantaja döner. Malzeme esnemez, darbeyi sönümlemez ve üretimden kalan iç gerilimi taşır. Hızlı ya da kuru kesim, keskin iç köşe veya düzgün desteklenmeyen bir levha, gerilimin bir noktada toplanmasına ve çatlağa yol açabilir.",
     },
     {
       type: "ul",

@@ -63,20 +63,14 @@ export function LocalBusinessJsonLd() {
       latitude: siteConfig.contact.map.lat,
       longitude: siteConfig.contact.map.lng,
     },
-    openingHoursSpecification: [
-      {
+    openingHoursSpecification: siteConfig.contact.workHours.map(
+      ({ dayOfWeek, opens, closes }) => ({
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "08:30",
-        closes: "18:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Saturday"],
-        opens: "09:00",
-        closes: "14:00",
-      },
-    ],
+        dayOfWeek,
+        opens,
+        closes,
+      }),
+    ),
   };
   return (
     <script

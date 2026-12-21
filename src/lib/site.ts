@@ -18,7 +18,20 @@ export const siteConfig = {
       info: "info@yapigranit.com",
       project: "info@yapigranit.com",
     },
-    workHours: [{ days: "Hafta içi", hours: "09:00 - 18:00" }],
+    workHours: [
+      {
+        label: "infoHoursWeekdays",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "09:00",
+        closes: "18:00",
+      },
+      {
+        label: "infoHoursSaturday",
+        dayOfWeek: ["Saturday"],
+        opens: "09:00",
+        closes: "14:00",
+      },
+    ],
     whatsapp: "+902583722250",
     map: {
       // Google Maps'teki "Yapıgranit Mermer" işletme kaydının pini

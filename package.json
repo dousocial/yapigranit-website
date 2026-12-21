@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "seo:check": "tsx scripts/check-seo.ts",
+    "seo:smoke": "node scripts/check-marketing.mjs",
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
     "db:migrate": "wrangler d1 migrations apply yapigranit-website --remote",

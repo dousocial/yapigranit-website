@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { setRequestLocale } from "next-intl/server";
 import {
@@ -20,8 +19,8 @@ import { Button } from "@/components/ui/button";
 import { Testimonials } from "@/components/sections/testimonials";
 import { CtaBand } from "@/components/sections/cta-band";
 import { ProductJsonLd, FaqJsonLd } from "@/components/seo/structured-data";
-import { siteConfig } from "@/lib/site";
-import { buildAlternates } from "@/lib/i18n-urls";
+import { porcelainPackages } from "@/lib/porcelain-packages";
+import { buildAlternates, canonicalFor } from "@/lib/i18n-urls";
 import type { Locale } from "@/i18n/routing";
 
 interface Props {
@@ -36,17 +35,17 @@ export async function generateMetadata({
     tr: {
       title: "Porselen Mutfak Tezgahı Fiyatları ve Özellikleri",
       description:
-        "Mohs 7-8 sertlikte, 1200°C'de sinterlenmiş porselen mutfak tezgahları. Çizilmez, leke tutmaz, asitten etkilenmez. Mutfak tezgahı fiyatları, ölçüler ve uygulama detayları.",
+        "Porselen mutfak tezgahı fiyatları, plaka ölçüleri ve uygulama seçenekleri. Yüzey seçimi, kesim ve bakım hakkında bilgi alın.",
     },
     en: {
-      title: "Scratch-Proof Porcelain Kitchen Countertop",
+      title: "Porcelain Kitchen Countertops",
       description:
-        "Mohs 7-8 hardness, sintered at 1200°C porcelain kitchen countertops. Scratch-proof, stain-resistant, acid-resistant. Pricing, dimensions, and application details.",
+        "Compare porcelain kitchen countertop prices, slab sizes and finishes. Learn about cutting, installation and everyday care.",
     },
     de: {
-      title: "Kratzfeste Porzellan-Küchenarbeitsplatte",
+      title: "Küchenarbeitsplatten aus Porzellan",
       description:
-        "Porzellan-Küchenarbeitsplatten mit Mohs 7-8 Härte, bei 1200°C gesintert. Kratzfest, fleckenresistent, säurebeständig. Preise, Maße und Anwendungsdetails.",
+        "Preise, Plattenmaße und Oberflächen für Küchenarbeitsplatten aus Porzellan. Hinweise zu Zuschnitt, Montage und Pflege.",
     },
   };
   const m = meta[locale as "tr" | "en" | "de"] ?? meta.tr;
@@ -55,7 +54,7 @@ export async function generateMetadata({
     description: m.description,
     keywords: [
       "porselen mutfak tezgahı",
-      "çizilmez mutfak tezgahı",
+      "porselen tezgah bakımı",
       "porselen tezgah fiyatları",
       "sinterlenmiş tezgah",
       "Lamar tezgah",
@@ -78,35 +77,35 @@ export default async function MutfakTezgahPorselenPage({ params }: Props) {
 const i18n = {
   tr: {
     eyebrow: "Mutfak Tezgahları",
-    h1: "Çizilmez Porselen Mutfak Tezgahı.",
-    sub: "Limon, sirke, sıcak tencere — endişesiz kullanım için sinterlenmiş porselen.",
+    h1: "Porselen Mutfak Tezgahı.",
+    sub: "Mutfağınıza uygun yüzeyi, plaka boyutunu ve kenar profilini birlikte seçelim.",
     breadcrumbHome: "Anasayfa",
     breadcrumbProducts: "Ürünler",
     crumb: "Porselen Mutfak Tezgahı",
     primaryCta: "Mutfağımı Fiyatlandır",
     secondaryCta: "Ücretsiz Numune İste",
     benefitsEyebrow: "Neden Porselen?",
-    benefitsTitle: "Mermerden 8 kat daha sert.",
+    benefitsTitle: "Günlük kullanımda porselen.",
     benefits: [
       {
-        title: "Çizilmez",
-        body: "Mohs sertlik skalasında 7-8 — bıçak, çelik tel ve metal alet izi bırakmaz.",
+        title: "Çizilme direnci",
+        body: "Çizilme direnci seriye ve yüzey işlemine göre değişir. Kesim tahtası kullanın.",
       },
       {
         title: "Leke Tutmaz",
-        body: "%0,05 su emilimi. Şarap, kahve, yağ — anında temizlenir, kalıcı leke yapmaz.",
+        body: "Şarap, kahve ve yağ döküldüğünde yüzeyi bekletmeden silin.",
       },
       {
         title: "Isı Direnci",
-        body: "2000°C'ye dayanıklı. Sıcak tencereyi doğrudan tezgaha koyabilirsiniz.",
+        body: "Sıcak tencere ve tavalar için nihale kullanın. Seçtiğiniz serinin bakım kılavuzunu izleyin.",
       },
       {
         title: "Asit Direnci",
-        body: "Limon, sirke, deterjan — hassasiyetsiz. Mermerin aksine etching oluşmaz.",
+        body: "Limon ve sirke kalıntılarını suyla durulayın. Temizleyici seçerken üreticinin önerilerini izleyin.",
       },
       {
         title: "Hijyen",
-        body: "Gözeneksiz yapı sayesinde bakteri ve küf barındırmaz. Hastane standardında.",
+        body: "Günlük temizlik için yumuşak bir bez ve nötr temizleyici kullanın.",
       },
       {
         title: "Tasarım",
@@ -119,7 +118,7 @@ const i18n = {
     pricingDisclaimer: "*Fiyatlar bilgi amaçlıdır. Net fiyat ölçü ve markaya göre değişir.",
     tiers: [
       {
-        name: "Standart",
+        id: "standart" as const,
         slabSize: "120×60 cm",
         priceRange: "₺4.000 – ₺6.000",
         per: "/m²",
@@ -131,7 +130,7 @@ const i18n = {
         ],
       },
       {
-        name: "Premium",
+        id: "premium" as const,
         slabSize: "320×160 cm",
         priceRange: "₺7.500 – ₺12.000",
         per: "/m²",
@@ -145,7 +144,7 @@ const i18n = {
         ],
       },
       {
-        name: "Özel",
+        id: "ozel" as const,
         slabSize: "Proje özel",
         priceRange: "Fiyat teklifi",
         per: "",
@@ -161,11 +160,11 @@ const i18n = {
     techEyebrow: "Teknik Veriler",
     techTitle: "Üretim ve uygulama hassasiyeti",
     techData: [
-      { label: "Sertlik", value: "Mohs 7-8" },
-      { label: "Su Emilimi", value: "%0,05 ↓" },
+      { label: "Sertlik", value: "Seriye bağlı" },
+      { label: "Su Emilimi", value: "Teknik föye göre" },
       { label: "Standart Kalınlık", value: "6 / 12 / 20 mm" },
       { label: "Maks. Plaka", value: "320 × 160 cm" },
-      { label: "Isı Direnci", value: "2000°C" },
+      { label: "Isı Direnci", value: "Nihale önerilir" },
       { label: "Garanti", value: "10 yıl" },
     ],
     faqEyebrow: "Sıkça Sorulan",
@@ -173,35 +172,35 @@ const i18n = {
   },
   en: {
     eyebrow: "Kitchen Countertops",
-    h1: "Scratch-Proof Porcelain Kitchen Countertop.",
-    sub: "Lemon, vinegar, hot pots — sintered porcelain for worry-free use.",
+    h1: "Porcelain Kitchen Countertops.",
+    sub: "Choose a finish, slab size and edge profile for your kitchen.",
     breadcrumbHome: "Home",
     breadcrumbProducts: "Products",
     crumb: "Porcelain Kitchen Countertop",
     primaryCta: "Get My Kitchen Priced",
     secondaryCta: "Request Free Sample",
     benefitsEyebrow: "Why Porcelain?",
-    benefitsTitle: "8× harder than marble.",
+    benefitsTitle: "Porcelain in everyday use.",
     benefits: [
       {
-        title: "Scratch-Proof",
-        body: "Mohs 7-8 hardness — knives, steel wool, and metal tools leave no marks.",
+        title: "Scratch resistance",
+        body: "Scratch resistance varies by collection and finish. Use a cutting board.",
       },
       {
         title: "Stain-Free",
-        body: "0.05% water absorption. Wine, coffee, oil — wipes clean instantly.",
+        body: "Wipe up wine, coffee and oil spills promptly.",
       },
       {
         title: "Heat Resistant",
-        body: "Resistant up to 2000°C. Place hot pots directly on the surface.",
+        body: "Use a trivet for hot pans and follow the care guide for your chosen collection.",
       },
       {
         title: "Acid Resistant",
-        body: "Lemon, vinegar, detergent — no etching, unlike marble.",
+        body: "Rinse off lemon juice and vinegar with water. Use cleaners recommended by the manufacturer.",
       },
       {
         title: "Hygienic",
-        body: "Non-porous structure — no bacteria or mold. Hospital-grade.",
+        body: "Use a soft cloth and neutral detergent for daily cleaning.",
       },
       {
         title: "Design",
@@ -214,7 +213,7 @@ const i18n = {
     pricingDisclaimer: "*Prices are indicative. Final price varies by size and brand.",
     tiers: [
       {
-        name: "Standard",
+        id: "standart" as const,
         slabSize: "120×60 cm",
         priceRange: "$130 – $200",
         per: "/m²",
@@ -226,7 +225,7 @@ const i18n = {
         ],
       },
       {
-        name: "Premium",
+        id: "premium" as const,
         slabSize: "320×160 cm",
         priceRange: "$240 – $390",
         per: "/m²",
@@ -240,7 +239,7 @@ const i18n = {
         ],
       },
       {
-        name: "Custom",
+        id: "ozel" as const,
         slabSize: "Project-specific",
         priceRange: "Quote",
         per: "",
@@ -256,11 +255,11 @@ const i18n = {
     techEyebrow: "Technical Specs",
     techTitle: "Production and application precision",
     techData: [
-      { label: "Hardness", value: "Mohs 7-8" },
-      { label: "Water Absorption", value: "0.05% ↓" },
+      { label: "Hardness", value: "Varies by series" },
+      { label: "Water Absorption", value: "See data sheet" },
       { label: "Standard Thickness", value: "6 / 12 / 20 mm" },
       { label: "Max. Slab", value: "320 × 160 cm" },
-      { label: "Heat Resistance", value: "2000°C" },
+      { label: "Heat Resistance", value: "Use a trivet" },
       { label: "Warranty", value: "10 years" },
     ],
     faqEyebrow: "FAQ",
@@ -268,21 +267,21 @@ const i18n = {
   },
   de: {
     eyebrow: "Küchenarbeitsplatten",
-    h1: "Kratzfeste Porzellan-Küchenarbeitsplatte.",
-    sub: "Zitrone, Essig, heiße Töpfe — gesintertes Porzellan für sorglose Nutzung.",
+    h1: "Küchenarbeitsplatten aus Porzellan.",
+    sub: "Wählen Sie Oberfläche, Plattengröße und Kantenprofil für Ihre Küche.",
     breadcrumbHome: "Startseite",
     breadcrumbProducts: "Produkte",
     crumb: "Porzellan-Küchenarbeitsplatte",
     primaryCta: "Meine Küche kalkulieren",
     secondaryCta: "Kostenloses Muster anfordern",
     benefitsEyebrow: "Warum Porzellan?",
-    benefitsTitle: "8× härter als Marmor.",
+    benefitsTitle: "Porzellan im Alltag.",
     benefits: [
-      { title: "Kratzfest", body: "Mohs 7-8 Härte — Messer und Stahl hinterlassen keine Spuren." },
-      { title: "Fleckenresistent", body: "0,05% Wasseraufnahme. Wein, Kaffee, Öl — sofort sauber." },
-      { title: "Hitzebeständig", body: "Bis 2000°C. Heiße Töpfe direkt auf die Oberfläche." },
-      { title: "Säurebeständig", body: "Zitrone, Essig — keine Ätzung, im Gegensatz zu Marmor." },
-      { title: "Hygienisch", body: "Porenfrei — keine Bakterien oder Schimmel. Krankenhaus-Standard." },
+      { title: "Kratzfest", body: "Die Kratzfestigkeit hängt von Serie und Oberfläche ab. Verwenden Sie ein Schneidebrett." },
+      { title: "Fleckenresistent", body: "Entfernen Sie Wein, Kaffee und Öl möglichst sofort." },
+      { title: "Hitzebeständig", body: "Verwenden Sie für heiße Töpfe einen Untersetzer und beachten Sie die Pflegehinweise zur Serie." },
+      { title: "Säurebeständig", body: "Spülen Sie Zitronensaft und Essig mit Wasser ab. Beachten Sie die Reinigungsempfehlungen des Herstellers." },
+      { title: "Hygienisch", body: "Für die tägliche Reinigung eignen sich ein weiches Tuch und ein neutraler Reiniger." },
       { title: "Design", body: "Calacatta, Carrara, Bookmatch — Marmor-Ästhetik mit Porzellan-Härte." },
     ],
     pricingEyebrow: "Preise",
@@ -291,14 +290,14 @@ const i18n = {
     pricingDisclaimer: "*Preise als Richtwert. Endpreis je nach Maß und Marke.",
     tiers: [
       {
-        name: "Standard",
+        id: "standart" as const,
         slabSize: "120×60 cm",
         priceRange: "120 € – 180 €",
         per: "/m²",
         features: ["12 mm Stärke", "Matt oder poliert", "Lokale Marken", "Standardkanten"],
       },
       {
-        name: "Premium",
+        id: "premium" as const,
         slabSize: "320×160 cm",
         priceRange: "220 € – 360 €",
         per: "/m²",
@@ -312,7 +311,7 @@ const i18n = {
         ],
       },
       {
-        name: "Sonder",
+        id: "ozel" as const,
         slabSize: "Projektspezifisch",
         priceRange: "Angebot",
         per: "",
@@ -328,11 +327,11 @@ const i18n = {
     techEyebrow: "Technische Daten",
     techTitle: "Produktions- und Anwendungspräzision",
     techData: [
-      { label: "Härte", value: "Mohs 7-8" },
-      { label: "Wasseraufnahme", value: "0,05% ↓" },
+      { label: "Härte", value: "Je nach Serie" },
+      { label: "Wasseraufnahme", value: "Siehe Datenblatt" },
       { label: "Standardstärke", value: "6 / 12 / 20 mm" },
       { label: "Max. Platte", value: "320 × 160 cm" },
-      { label: "Hitzebeständigkeit", value: "2000°C" },
+      { label: "Hitzebeständigkeit", value: "Untersetzer nutzen" },
       { label: "Garantie", value: "10 Jahre" },
     ],
     faqEyebrow: "FAQ",
@@ -355,10 +354,10 @@ function PageContent({ locale }: { locale: string }) {
           : "Porselen tezgah üzerinde doğrudan kesim yapabilir miyim?",
       answer:
         locale === "en"
-          ? "Yes, the surface won't be damaged — but your knives will dull faster. We recommend a cutting board to extend knife life."
+          ? "We recommend a cutting board. Metal tools can mark polished finishes."
           : locale === "de"
-          ? "Ja, die Oberfläche bleibt unbeschädigt — aber Ihre Messer werden schneller stumpf. Wir empfehlen ein Schneidebrett."
-          : "Evet, yüzey zarar görmez — ama bıçaklarınız daha hızlı körelir. Bıçak ömrü için kesim tahtası öneririz.",
+          ? "Wir empfehlen ein Schneidebrett. Metallwerkzeuge können auf polierten Flächen Spuren hinterlassen."
+          : "Kesim tahtası öneriyoruz. Özellikle parlak yüzeylerde metal aletler iz bırakabilir.",
     },
     {
       question:
@@ -397,17 +396,14 @@ function PageContent({ locale }: { locale: string }) {
           : "Porselen tezgah ömrü ne kadardır?",
       answer:
         locale === "en"
-          ? "20+ years with normal use. We provide a 10-year warranty."
+          ? "Service life depends on the collection, installation and care. We provide a 10-year warranty."
           : locale === "de"
-          ? "20+ Jahre bei normaler Nutzung. Wir bieten 10 Jahre Garantie."
-          : "Normal kullanımda 20+ yıl. 10 yıl garanti veriyoruz.",
+          ? "Die Lebensdauer hängt von der Serie, der Montage und der Pflege ab. Wir bieten 10 Jahre Garantie."
+          : "Kullanım ömrü seriye, montaja ve bakıma göre değişir. 10 yıl garanti veriyoruz.",
     },
   ];
 
-  const productUrl =
-    locale === "tr"
-      ? `${siteConfig.url}/mutfak-tezgah-porselen`
-      : `${siteConfig.url}/${locale}/mutfak-tezgah-porselen`;
+  const productUrl = canonicalFor(locale as Locale, "/mutfak-tezgah-porselen");
 
   return (
     <>
@@ -503,7 +499,7 @@ function PageContent({ locale }: { locale: string }) {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
             {tx.tiers.map((tier, idx) => (
-              <Reveal key={tier.name} delay={idx * 0.08}>
+              <Reveal key={tier.id} delay={idx * 0.08}>
                 <div
                   className={
                     "highlighted" in tier && (tier as { highlighted?: boolean }).highlighted
@@ -523,7 +519,7 @@ function PageContent({ locale }: { locale: string }) {
                         : "text-ink"
                     }`}
                   >
-                    {tier.name}
+                    {porcelainPackages[tier.id][locale as Locale]}
                   </h3>
                   <p
                     className={`text-[0.78rem] uppercase tracking-[0.18em] mb-5 ${
@@ -581,7 +577,7 @@ function PageContent({ locale }: { locale: string }) {
                         : "outline"
                     }
                   >
-                    <Link href="/teklif">
+                    <Link href={{ pathname: "/teklif", query: { paket: tier.id } }}>
                       {tx.chooseTier}
                       <ArrowRight />
                     </Link>
@@ -605,6 +601,11 @@ function PageContent({ locale }: { locale: string }) {
               <h2 className="display-md text-ink mt-3 text-balance">
                 {tx.techTitle}
               </h2>
+              <a href="https://www.laminam.com/usa/en/cleaning-and-maintenance/"
+                className="mt-5 inline-block text-sm text-gold-deep underline underline-offset-4">
+                {locale === "tr" ? "Laminam bakım önerileri (İngilizce)" :
+                  locale === "de" ? "Laminam Pflegehinweise (Englisch)" : "Laminam care instructions"}
+              </a>
             </Reveal>
             <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-4">
               {tx.techData.map((d) => (

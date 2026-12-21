@@ -7,7 +7,7 @@ export const guide: BlogGuide = {
     {
       type: "lead",
       text:
-        "Mermer ve porselen arasındaki temel fark, birinin doğada oluşmuş bir taş, diğerinin fabrikada yüksek ısıda pişirilmiş bir yüzey olmasıdır. Mermer kalsit kökenlidir; Mohs ölçeğinde yaklaşık 3–4 sertliktedir, limon ve sirke gibi asitlerden etkilenir ve düzenli emprenye ister. Porselen (sinterlenmiş yüzey) neredeyse hiç su emmez, Mohs ölçeğinde 6–7 civarındadır, aside ve lekeye karşı çok dayanıklıdır. Yoğun kullanılan bir mutfakta porselen tezgah daha az dert çıkarır; doğal dokuyu ve zamanla oluşan patinayı seviyorsanız mermer daha doğru seçimdir.",
+        "Mermer ve porselen arasındaki temel fark, birinin doğada oluşmuş bir taş, diğerinin fabrikada yüksek ısıda pişirilmiş bir yüzey olmasıdır. Mermer kalsit kökenlidir; Mohs ölçeğinde yaklaşık 3–4 sertliktedir, limon ve sirke gibi asitlerden etkilenir ve düzenli emprenye ister. Porselen (sinterlenmiş yüzey) çok az su emer. Çizilme ve leke direnci seçilen seriye ve yüzey işlemine göre değişir. Yoğun kullanılan bir mutfakta porselen tezgah daha az dert çıkarır; doğal dokuyu ve zamanla oluşan patinayı seviyorsanız mermer daha doğru seçimdir.",
     },
     {
       type: "image",
@@ -37,7 +37,7 @@ export const guide: BlogGuide = {
       headers: ["Özellik", "Doğal mermer", "Porselen (sinterlenmiş yüzey)"],
       rows: [
         ["Kökeni", "Doğal metamorfik taş (kalsit / dolomit)", "Fabrikada 1200 °C üzerinde pişirilmiş mineral karışımı"],
-        ["Mohs sertliği", "Yaklaşık 3–4", "Yaklaşık 6–7 (ürüne göre daha yüksek)"],
+        ["Mohs sertliği", "Yaklaşık 3–4", "Seriye ve yüzeye bağlı"],
         ["Su emme", "Türe göre yaklaşık %0,1–0,5; gözenekli", "%0,5'in altında, çoğu üründe %0,1 civarı"],
         ["Asit (limon, sirke)", "Yüzeyi matlaştırır (aşınma lekesi)", "Etkilenmez"],
         ["Leke tutma", "Emprenyesiz yüzeyde yağ ve şarap lekesi kalabilir", "Leke içeri işlemez"],
@@ -180,7 +180,7 @@ export const guide: BlogGuide = {
     {
       question: "Mermer ve porselen arasındaki fark nedir?",
       answer:
-        "Mermer doğada oluşan, kalsit kökenli metamorfik bir taştır; porselen ise mineral karışımının 1200 °C üzerinde pişirilmesiyle üretilen gözeneksiz bir yüzeydir. Mermer daha yumuşaktır (Mohs 3–4) ve asitten etkilenir. Porselen daha serttir (Mohs 6–7 civarı), leke ve asit tutmaz ama kenarları sert darbeye karşı hassastır.",
+        "Mermer doğada oluşan, kalsit kökenli metamorfik bir taştır; porselen ise mineral karışımının 1200 °C üzerinde pişirilmesiyle üretilen gözeneksiz bir yüzeydir. Mermer daha yumuşaktır (Mohs 3–4) ve asitten etkilenir. Porselenin sertliği seriye ve yüzey işlemine göre değişir. Kenarları sert darbeye karşı hassastır.",
     },
     {
       question: "Mutfak için porselen tezgah mı mermer tezgah mı daha iyi?",

@@ -228,6 +228,8 @@
       "detailProcessTitle": "Our Process",
       "detailCtaPrimary": "Get a Quote",
       "detailCtaSecondary": "Request Free Sample",
+      "sampleRegion": "Sample delivery is currently limited to Denizli.",
+      "sampleContact": "Contact us for other locations.",
       "detailOtherTitle": "Other Services",
       "detailOtherCta": "All Services"
     },
@@ -344,6 +346,7 @@
       "infoEmailAction": "Send Email",
       "infoHoursTitle": "Working Hours",
       "infoHoursWeekdays": "Weekdays",
+      "infoHoursSaturday": "Saturday",
       "formEyebrow": "Get in Touch",
       "formTitle": "Ready to create the right solutions together.",
       "mapInDirections": "View on Map",
@@ -392,6 +395,9 @@
     }
   },
   "Forms": {
+    "porcelainPackage": "Porcelain package",
+    "noPackage": "Continue without a package",
+    "packageEstimateNote": "The calculator below provides a general estimate. Package pricing is confirmed in your quote.",
     "labelName": "Your Full Name",
     "labelEmail": "Your Email Address",
     "labelPhone": "Your Phone Number",
