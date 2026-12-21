@@ -143,7 +143,7 @@ export const blogContent: Record<string, ContentBlock[]> = {
     {
       type: "ul",
       items: [
-        { strong: "Artıları", text: "Mohs 8 sertlik (çizilmez), hafif, metal ayak esnekliği." },
+        { strong: "Artıları", text: "Seriye göre değişen yüzey seçenekleri ve metal ayaklarla uyum." },
         { strong: "Dış Mekan", text: "UV ışınlarına dirençlidir, bahçe mobilyası için idealdir." },
       ],
     },
@@ -219,7 +219,7 @@ export const blogContent: Record<string, ContentBlock[]> = {
     {
       type: "ol",
       items: [
-        { strong: "Porselenin Gücü", text: "2000°C'ye dayanıklı, çizilmez ve leke tutmaz. Ana tezgah hattı için en mantıklı seçim." },
+        { strong: "Porselenin Gücü", text: "Yüzey işlemini kullanım yoğunluğuna göre seçin. Sıcak kaplar için nihale kullanın." },
         { strong: "Mermerin Soğukluğu", text: "Hamur işleri ve çikolata temperleme için mükemmel doğal soğukluk. Profesyonel şef dokunuşu." },
       ],
     },
@@ -780,7 +780,7 @@ export const blogContent: Record<string, ContentBlock[]> = {
     {
       type: "ul",
       items: [
-        { strong: "Olağanüstü Dayanıklılık", text: "Mohs sertlik skalasında 7-8. Çizilmelere mermerden çok daha dirençlidir. Leke tutmaz, bakteri barındırmaz (%0.05 su emilimi)." },
+        { strong: "Olağanüstü Dayanıklılık", text: "Sertlik ve çizilme direnci seriye ve yüzey işlemine göre değişir." },
         { strong: "Dikkat Noktası", text: "Kenar kırılganlığı (chipping) riski vardır; sert darbelerde köşelerden parça kopabilir." },
       ],
     },
@@ -844,11 +844,11 @@ export const blogContent: Record<string, ContentBlock[]> = {
     },
     { type: "quote", text: "Her plaka eşsiz bir sanat eseri." },
     { type: "h2", text: "2. Porselen Tezgah" },
-    { type: "imageQuote", src: "/images/blog/mermer-vs-porselen/dark-bg.webp", alt: "Endişesiz kullanım, modern estetik", quote: "Mohs 7-8 sertlik, %0.05 su emilimi." },
+    { type: "imageQuote", src: "/images/blog/mermer-vs-porselen/dark-bg.webp", alt: "Endişesiz kullanım, modern estetik", quote: "Yüzey seçiminde serinin teknik föyünü inceleyin." },
     {
       type: "p",
       text:
-        "Teknoloji ve dayanıklılığın zirvesi. 1200°C üzerinde sinterlenen bu yüzeyler, Mohs sertlik skalasında 7-8 dereceye ulaşarak çizilmelere karşı mermerden çok daha dirençlidir.",
+        "Sinterlenmiş porselenin sertliği ve çizilme direnci seriye göre değişir.",
     },
     { type: "h3", text: "Avantajları" },
     {

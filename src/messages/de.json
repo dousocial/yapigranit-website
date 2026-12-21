@@ -226,6 +226,8 @@
       "detailProcessTitle": "Unser Prozess",
       "detailCtaPrimary": "Angebot anfragen",
       "detailCtaSecondary": "Kostenloses Muster",
+      "sampleRegion": "Der Musterversand ist derzeit auf Denizli beschränkt.",
+      "sampleContact": "Für andere Orte kontaktieren Sie uns.",
       "detailOtherTitle": "Weitere Leistungen",
       "detailOtherCta": "Alle Leistungen"
     },
@@ -341,7 +343,8 @@
       "infoEmailTitle": "E-Mail",
       "infoEmailAction": "E-Mail senden",
       "infoHoursTitle": "Öffnungszeiten",
-      "infoHoursWeekdays": "Werktags",
+      "infoHoursWeekdays": "Montag bis Freitag",
+      "infoHoursSaturday": "Samstag",
       "formEyebrow": "Kontakt aufnehmen",
       "formTitle": "Bereit, gemeinsam die richtigen Lösungen zu entwickeln.",
       "mapInDirections": "Auf Karte ansehen",
@@ -390,6 +393,9 @@
     }
   },
   "Forms": {
+    "porcelainPackage": "Porzellanpaket",
+    "noPackage": "Ohne Paket fortfahren",
+    "packageEstimateNote": "Der Rechner unten liefert einen allgemeinen Richtwert. Den Paketpreis erhalten Sie im Angebot.",
     "labelName": "Ihr vollständiger Name",
     "labelEmail": "Ihre E-Mail-Adresse",
     "labelPhone": "Ihre Telefonnummer",

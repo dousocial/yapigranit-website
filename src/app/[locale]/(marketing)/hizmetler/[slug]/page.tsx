@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 
 import { PageHero } from "@/components/sections/page-hero";
 import { DigitalScan } from "@/components/sections/digital-scan";
@@ -117,9 +117,18 @@ function ServiceContent({ slug }: { slug: string }) {
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="outline">
-                  <Link href="/iletisim">{t("detailCtaSecondary")}</Link>
+                  <Link href="/numune-talep">{t("detailCtaSecondary")}</Link>
                 </Button>
               </div>
+              <p className="mt-4 text-sm leading-relaxed text-ink-muted">
+                {t("sampleRegion")}{" "}
+                <Link href="/iletisim" className="underline underline-offset-4">
+                  {t("sampleContact")}
+                </Link>
+              </p>
+              {slug === "mutfak-tezgahi" && (
+                <KitchenLinks locale={locale} />
+              )}
             </Reveal>
 
             <Reveal delay={0.15} className="lg:col-span-5">
@@ -179,5 +188,34 @@ function ServiceContent({ slug }: { slug: string }) {
         </Container>
       </section>
     </>
+  );
+}
+
+function KitchenLinks({ locale }: { locale: Locale }) {
+  const labels = {
+    tr: ["Granit ve uygulama örnekleri", "Granit yüzeyler", "Marmaris Villa mutfağı", "Bullhead Cafe bankosu"],
+    en: ["Granite and project examples", "Granite surfaces", "Marmaris Villa kitchen", "Bullhead Cafe counter"],
+    de: ["Granit und Projektbeispiele", "Granitoberflächen", "Küche der Villa Marmaris", "Theke im Bullhead Café"],
+  }[locale];
+  const links = [
+    ["/urunler/granit", labels[1]],
+    ["/projeler/marmaris-villa", labels[2]],
+    ["/projeler/bullhead-cafe", labels[3]],
+  ];
+  if (locale === "tr") {
+    links.push(
+      ["/blog/granit-tezgah-rehberi", "Granit tezgah rehberi"],
+      ["/blog/mutfak-tezgahi-fiyatlari", "Tezgah fiyatları"],
+      ["/blog/tezgah-malzemeleri-karsilastirma", "Malzeme karşılaştırması"],
+    );
+  }
+  return (
+    <nav aria-label={labels[0]} className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm">
+      {links.map(([href, label]) => (
+        <Link key={href} href={href} className="text-gold-deep underline underline-offset-4">
+          {label}
+        </Link>
+      ))}
+    </nav>
   );
 }

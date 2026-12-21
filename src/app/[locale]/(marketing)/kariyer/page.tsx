@@ -262,6 +262,11 @@ export default async function KariyerPage({ params }: Props) {
               <p className="mt-6 text-[0.95rem] text-on-dark-muted leading-relaxed max-w-[600px]">
                 {tx.ctaBody}
               </p>
+              {locale === "tr" && (
+                <Link href="/ogrenci-programi" className="inline-block mt-4 text-gold underline underline-offset-4">
+                  Öğrenci programı, atölye gezileri ve staj
+                </Link>
+              )}
             </div>
             <div className="lg:col-span-5 lg:text-right">
               <Button asChild size="lg">

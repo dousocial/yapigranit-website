@@ -1,115 +1,59 @@
 import type { MetadataRoute } from "next";
+import { headers } from "next/headers";
+import { DE_DOMAIN, type Locale } from "@/i18n/routing";
 import { products } from "@/lib/data/products";
 import { projects } from "@/lib/data/projects";
 import { services } from "@/lib/data/services";
 import { blogPosts } from "@/lib/data/blog";
-import { canonicalFor } from "@/lib/i18n-urls";
+import { buildAlternates, canonicalFor } from "@/lib/i18n-urls";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+const weekly = [
+  "", "/kurumsal", "/urunler", "/hizmetler", "/makine-parkuru",
+  "/projeler", "/blog", "/iletisim", "/kariyer", "/teklif", "/numune-talep",
+  "/mutfak-tezgah-porselen", "/cami-cephe-kaplama",
+  "/kvkk", "/gizlilik", "/kullanim-sartlari",
+];
 
-  const staticPaths = [
-    "",
-    "/kurumsal",
-    "/urunler",
-    "/hizmetler",
-    "/makine-parkuru",
-    "/projeler",
-    "/blog",
-    "/iletisim",
-    "/teklif",
-    "/numune-talep",
-    // Niyet odaklı landing'ler
-    "/mutfak-tezgah-porselen",
-    "/cami-cephe-kaplama",
-    "/kvkk",
-    "/gizlilik",
-    "/kullanim-sartlari",
-  ];
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const h = await headers();
+  const host = (h.get("x-forwarded-host") || h.get("host") || "")
+    .split(",")[0].trim().toLowerCase().replace(/^www\./, "").split(":")[0];
+  const german = host === DE_DOMAIN;
+  const locales: Locale[] = german ? ["de"] : ["tr", "en"];
+  const pages: MetadataRoute.Sitemap = [];
 
-  function localized(path: string) {
-    return {
-      url: canonicalFor("tr", path),
-      languages: {
-        "tr-TR": canonicalFor("tr", path),
-        en: canonicalFor("en", path),
-        "de-DE": canonicalFor("de", path),
-        "x-default": canonicalFor("tr", path),
-      },
-    };
+  function add(path: string, priority: number, options: {
+    only?: Locale;
+    updated?: string;
+    weekly?: boolean;
+  } = {}) {
+    for (const locale of locales) {
+      if (options.only && options.only !== locale) continue;
+      pages.push({
+        url: canonicalFor(locale, path),
+        changeFrequency: options.weekly ? "weekly" : "monthly",
+        priority,
+        // Dinamik harita her isteği bir içerik güncellemesi gibi göstermemeli.
+        ...(options.updated && { lastModified: new Date(options.updated) }),
+        ...(!options.only && {
+          alternates: { languages: buildAlternates(locale, path).languages },
+        }),
+      });
+    }
   }
 
-  const staticPages = staticPaths.map((p) => {
-    const { url, languages } = localized(p);
-    return {
-      url,
-      lastModified: now,
-      changeFrequency: "weekly" as const,
-      priority: p === "" ? 1.0 : 0.8,
-      alternates: { languages },
-    };
-  });
-
-  const productPages = products.map((p) => {
-    const { url, languages } = localized(`/urunler/${p.slug}`);
-    return {
-      url,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-      alternates: { languages },
-    };
-  });
-
-  const servicePages = services.map((s) => {
-    const { url, languages } = localized(`/hizmetler/${s.slug}`);
-    return {
-      url,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-      alternates: { languages },
-    };
-  });
-
-  const projectPages = projects.map((p) => {
-    const { url, languages } = localized(`/projeler/${p.slug}`);
-    return {
-      url,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-      alternates: { languages },
-    };
-  });
-
-  const blogPages = blogPosts.map((p) => {
-    const { url, languages } = localized(`/blog/${p.slug}`);
-    return {
-      url,
-      // Gerçek güncelleme tarihi: Google lastmod'a ancak doğruysa güvenir
-      lastModified: new Date(p.updated ?? p.date),
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-      // Yalnızca Türkçe yazılarda başka dil sürümü yok
-      ...(p.trOnly ? {} : { alternates: { languages } }),
-    };
-  });
-
-  // Yalnızca TR yayında olan sayfalar — hreflang alternatifi yok
-  const trOnlyPages = ["/ogrenci-programi", "/denizli-mermer"].map((p) => ({
-    url: canonicalFor("tr", p),
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  return [
-    ...staticPages,
-    ...trOnlyPages,
-    ...productPages,
-    ...servicePages,
-    ...projectPages,
-    ...blogPages,
-  ];
+  for (const path of weekly) add(path, path ? 0.8 : 1, { weekly: true });
+  add("/ogrenci-programi", 0.6, { only: "tr" });
+  add("/denizli-mermer", 0.6, { only: "tr" });
+  add("/impressum", 0.6, { only: "de" });
+  for (const p of products) add(`/urunler/${p.slug}`, 0.7);
+  for (const s of services) add(`/hizmetler/${s.slug}`, 0.7);
+  for (const p of projects) add(`/projeler/${p.slug}`, 0.7);
+  for (const post of blogPosts) {
+    add(`/blog/${post.slug}`, 0.6, {
+      only: post.trOnly ? "tr" : undefined,
+      updated: post.updated ?? post.date,
+    });
+  }
+  return pages;
 }

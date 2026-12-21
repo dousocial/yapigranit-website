@@ -136,8 +136,8 @@ function IletisimContent() {
               icon={Clock}
               title={t("infoHoursTitle")}
               lines={siteConfig.contact.workHours.flatMap((w) => [
-                t("infoHoursWeekdays"),
-                w.hours,
+                t(w.label),
+                `${w.opens} - ${w.closes}`,
               ])}
             />
           </div>

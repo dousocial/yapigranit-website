@@ -27,7 +27,7 @@ export const guide: BlogGuide = {
         ["Mermer", "3–4", "Gözenekli; limon ve sirke yüzeyi matlaştırır", "İyi", "Kolay çizilir", "Düzenli emprenye ve özenli temizlik", "Doğal damar, her plaka tek", "Orta–üst"],
         ["Granit", "6–7", "Düşük gözenek; emprenyeyle iyi", "Çok iyi", "Çok dayanıklı", "Açık renklerde dönemsel emprenye", "Kristalli, benekli doku", "Orta"],
         ["Kuvars (Çimstone, Belenco)", "Yaklaşık 7", "Gözeneksiz, leke tutmaz", "Sınırlı; reçine sıcaktan etkilenir", "Çok iyi", "Kolay", "Düz renk veya mermer görünümü", "Orta–üst"],
-        ["Porselen (sinterlenmiş)", "6–7", "Su emme çok düşük, leke tutmaz", "Çok iyi", "Çok iyi; kenarlar darbeye hassas", "Çok kolay", "Mermer, beton, taş görünümü; büyük ebat", "Orta–üst"],
+        ["Porselen (sinterlenmiş)", "Seriye ve yüzeye bağlı", "Su emme çok düşük, leke tutmaz", "Çok iyi", "Çok iyi; kenarlar darbeye hassas", "Çok kolay", "Mermer, beton, taş görünümü; büyük ebat", "Orta–üst"],
         ["Dekton (ultra kompakt)", "Çok yüksek", "Leke tutmaz", "Çok iyi", "Çok iyi", "Çok kolay", "Geniş desen yelpazesi", "Üst"],
         ["Corian (akrilik solid surface)", "Düşük (yaklaşık 2–3)", "Gözeneksiz", "Zayıf; sıcaktan etkilenir", "Çizilir ama zımparayla onarılabilir", "Kolay, onarılabilir", "Derzsiz görünüm, entegre evye", "Markaya göre değişir"],
       ],

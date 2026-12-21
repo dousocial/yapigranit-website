@@ -22,7 +22,6 @@ import {
   type ContentBlock,
 } from "@/lib/data/blog-content";
 import { RichText, plainText } from "@/components/blog/rich-text";
-import { siteConfig } from "@/lib/site";
 import { routing, type Locale } from "@/i18n/routing";
 import { buildAlternates, canonicalFor } from "@/lib/i18n-urls";
 import { formatDate } from "@/lib/utils";
@@ -96,10 +95,8 @@ function BlogContent({ slug }: { slug: string }) {
   ].slice(0, 3);
   const extras = blogGuideExtras(post.slug, locale);
 
-  const blogUrl =
-    locale === "tr"
-      ? `${siteConfig.url}/blog/${post.slug}`
-      : `${siteConfig.url}/${locale}/blog/${post.slug}`;
+  const blogUrl = canonicalFor(locale, `/blog/${post.slug}`);
+  const shareUrl = encodeURIComponent(blogUrl);
 
   return (
     <>
@@ -228,21 +225,21 @@ function BlogContent({ slug }: { slug: string }) {
               )}
             </article>
 
-            <div className="mt-12 flex items-center gap-3 border-y border-line py-5">
+            <div className="mt-12 flex flex-wrap items-center gap-3 border-y border-line py-5">
               <span className="text-[0.78rem] uppercase tracking-[0.18em] text-ink-soft">
                 {t("shareLabel")}
               </span>
               <ShareButton
                 label="Twitter / X"
-                url={`https://twitter.com/intent/tweet?text=${encodeURIComponent(l.title)}`}
+                url={`https://twitter.com/intent/tweet?text=${encodeURIComponent(l.title)}&url=${shareUrl}`}
               />
               <ShareButton
                 label="LinkedIn"
-                url={`https://www.linkedin.com/sharing/share-offsite/?url=https://yapigranit.com${locale === "tr" ? "" : `/${locale}`}/blog/${post.slug}`}
+                url={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
               />
               <ShareButton
                 label="WhatsApp"
-                url={`https://wa.me/?text=${encodeURIComponent(l.title)}`}
+                url={`https://wa.me/?text=${encodeURIComponent(`${l.title} ${blogUrl}`)}`}
               />
             </div>
 

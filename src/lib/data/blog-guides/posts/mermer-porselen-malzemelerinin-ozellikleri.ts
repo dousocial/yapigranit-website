@@ -135,7 +135,7 @@ export const guide: BlogGuide = {
     {
       type: "p",
       text:
-        "Porselen yüzey (sinterlenmiş yüzey) kil, feldspat, kuvars ve mineral pigmentlerin preslenip 1200 °C üzerinde pişirilmesiyle üretilir. Camsılaşan yapı sayesinde su emmesi %0,5'in altındadır, çoğu üründe %0,1 civarındadır; Mohs ölçeğinde yaklaşık 6–7 sertliğe ulaşır. Asit ve leke tutmaz, güneşte rengi solmaz, 6, 12 ve 20 mm kalınlıklarda ve 320 × 160 cm'e kadar büyük ebatta üretilir. Zayıf noktası darbedir: sert bir darbe kenarda kopma yaratabilir ve yüzey mermer gibi silinip yenilenemez.",
+        "Porselen yüzey (sinterlenmiş yüzey) kil, feldspat, kuvars ve mineral pigmentlerin preslenip 1200 °C üzerinde pişirilmesiyle üretilir. Camsılaşan yapı çok az su emer. Sertlik ve leke direnci seriye ve yüzey işlemine göre değişir. Plaka ölçülerini ve test sonuçlarını seçtiğiniz serinin teknik föyünden kontrol edin. Zayıf noktası darbedir: sert bir darbe kenarda kopma yaratabilir ve yüzey mermer gibi silinip yenilenemez.",
     },
     {
       type: "ul",
@@ -209,7 +209,7 @@ export const guide: BlogGuide = {
     {
       question: "Porselen yüzeyin özellikleri nelerdir?",
       answer:
-        "Porselen yüzey 1200 °C üzerinde pişirilmiş, camsılaşmış bir malzemedir. Su emmesi %0,5'in altındadır, Mohs ölçeğinde yaklaşık 6–7 sertliktedir, asit, leke, ısı ve güneş ışığına dayanıklıdır. Büyük ebatlarda üretilir; zayıf noktası kenarlara gelen sert darbelerdir.",
+        "Porselen yüzey 1200 °C üzerinde pişirilmiş, camsılaşmış bir malzemedir. Su emmesi düşüktür. Sertlik ve ısı direnci için seçtiğiniz serinin teknik föyüne bakın. Büyük ebatlarda üretilir; zayıf noktası kenarlara gelen sert darbelerdir.",
     },
   ],
   references: [
